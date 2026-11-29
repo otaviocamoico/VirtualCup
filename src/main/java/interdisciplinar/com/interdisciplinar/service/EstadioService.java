@@ -13,9 +13,14 @@ import interdisciplinar.com.interdisciplinar.repository.EstadioRepository;
 public class EstadioService {
 
     private final EstadioRepository estadioRepository;
+    private final PartidaService partidaService;
 
-    public EstadioService(EstadioRepository estadioRepository) {
+    public EstadioService(
+            EstadioRepository estadioRepository,
+            PartidaService partidaService) {
+
         this.estadioRepository = estadioRepository;
+        this.partidaService = partidaService;
     }
 
     // Cadastrar ou atualizar estádio
@@ -36,6 +41,20 @@ public class EstadioService {
     // Verificar se o estádio existe
     public boolean existsById(Integer id) {
         return estadioRepository.existsById(id);
+    }
+
+    // Excluir estádio
+    public void deleteById(Integer id) {
+
+        // Verificar se existem partidas vinculadas ao estádio
+        if (partidaService.existsByEstadioId(id)) {
+
+            throw new IllegalArgumentException(
+                "Não é possível excluir este estádio porque existem partidas vinculadas a ele."
+            );
+        }
+
+        estadioRepository.deleteById(id);
     }
 
 }

@@ -1,0 +1,453 @@
+
+/* =========================================
+   PÁGINAS DE GERENCIAMENTO DE SELEÇÕES
+========================================= */
+
+/* =========================================
+   CABEÇALHO DA PÁGINA
+========================================= */
+
+.vc-selecao-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 32px 0 26px;
+}
+
+.vc-selecao-heading h2 {
+    margin: 0 0 8px;
+    color: #202a35;
+    font-size: 1.55rem;
+    font-weight: 700;
+}
+
+.vc-selecao-heading p {
+    margin: 0;
+    color: #788492;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   CONTADOR DE SELEÇÕES
+========================================= */
+
+.vc-selecao-total {
+    min-width: 165px;
+    padding: 17px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: #ffffff;
+    border: 1px solid #e5e9ee;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(25, 40, 60, 0.04);
+}
+
+.vc-selecao-total span {
+    color: #202a35;
+    font-size: 1.7rem;
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+.vc-selecao-total small {
+    color: #788492;
+    font-size: 0.78rem;
+    text-align: center;
+}
+
+
+/* =========================================
+   CONTAINER DO FORMULÁRIO
+========================================= */
+
+.vc-selecao-form-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e5e9ee;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(25, 40, 60, 0.04);
+}
+
+.vc-selecao-form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.vc-selecao-form-header h3 {
+    margin: 0;
+    color: #202a35;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.vc-selecao-form-header span {
+    color: #8a949f;
+    font-size: 0.78rem;
+}
+
+
+/* =========================================
+   CAMPOS DO FORMULÁRIO
+========================================= */
+
+.vc-selecao-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.vc-selecao-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.vc-selecao-form-group label {
+    color: #354252;
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+.vc-selecao-form-group .form-control {
+    min-height: 47px;
+    padding: 11px 14px;
+    color: #263442;
+    font-size: 0.92rem;
+    border: 1px solid #dce2e8;
+    border-radius: 8px;
+    background-color: #ffffff;
+    box-shadow: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vc-selecao-form-group .form-control::placeholder {
+    color: #a5adb6;
+}
+
+.vc-selecao-form-group .form-control:focus {
+    border-color: #426b91;
+    box-shadow: 0 0 0 3px rgba(66, 107, 145, 0.12);
+}
+
+.vc-selecao-form-group small {
+    color: #89939e;
+    font-size: 0.78rem;
+}
+
+
+/* =========================================
+   BOTÕES DO FORMULÁRIO
+========================================= */
+
+.vc-selecao-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 22px;
+    margin-top: 5px;
+    border-top: 1px solid #edf0f3;
+}
+
+.vc-selecao-primary-action {
+    min-height: 42px;
+    padding: 10px 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: #ffffff;
+    font-size: 0.86rem;
+    font-weight: 650;
+    text-decoration: none;
+    background: #233d59;
+    border: 1px solid #233d59;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.vc-selecao-primary-action:hover {
+    color: #ffffff;
+    background: #182d44;
+    border-color: #182d44;
+}
+
+.vc-selecao-secondary-action {
+    min-height: 42px;
+    padding: 10px 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #596675;
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+    background: #ffffff;
+    border: 1px solid #dce2e8;
+    border-radius: 8px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.vc-selecao-secondary-action:hover {
+    color: #354252;
+    background: #f5f7f9;
+    border-color: #c7d0d9;
+}
+
+
+/* =========================================
+   CONTAINER DA TABELA
+========================================= */
+
+.vc-selecao-table-container {
+    width: 100%;
+    margin-top: 10px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e5e9ee;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(25, 40, 60, 0.04);
+}
+
+.vc-selecao-table-heading {
+    min-height: 85px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.vc-selecao-table-heading h3 {
+    margin: 0 0 5px;
+    color: #202a35;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.vc-selecao-table-heading span {
+    color: #89939e;
+    font-size: 0.8rem;
+}
+
+
+/* =========================================
+   TABELA DE SELEÇÕES
+========================================= */
+
+.vc-selecao-table {
+    width: 100%;
+    margin: 0;
+    vertical-align: middle;
+}
+
+.vc-selecao-table thead th {
+    padding: 15px 20px;
+    color: #697685;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.045em;
+    white-space: nowrap;
+    background: #f8fafb;
+    border-bottom: 1px solid #e8edf1;
+}
+
+.vc-selecao-table tbody td {
+    padding: 17px 20px;
+    color: #596675;
+    font-size: 0.87rem;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.vc-selecao-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.vc-selecao-table tbody tr:hover {
+    background: #fafbfd;
+}
+
+.vc-selecao-name {
+    color: #263442 !important;
+    font-weight: 650;
+}
+
+.vc-selecao-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   BOTÃO EDITAR
+========================================= */
+
+.vc-selecao-edit-action {
+    min-height: 31px;
+    padding: 6px 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #365f83;
+    font-size: 0.76rem;
+    font-weight: 650;
+    text-decoration: none;
+    background: #eef4f9;
+    border: 1px solid #dce8f2;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+}
+
+.vc-selecao-edit-action:hover {
+    color: #244663;
+    background: #e1ecf5;
+}
+
+
+/* =========================================
+   BOTÃO EXCLUIR
+========================================= */
+
+.vc-selecao-table .vc-selecao-delete-action {
+    min-height: 31px;
+    padding: 5px 10px;
+    font-size: 0.76rem;
+    font-weight: 650;
+    border-radius: 6px;
+}
+
+.vc-selecao-table .btn-outline-danger:hover {
+    color: #ffffff;
+}
+
+
+/* =========================================
+   ESTADO VAZIO
+========================================= */
+
+.vc-selecao-empty {
+    padding: 42px 20px !important;
+    color: #8a949f !important;
+    font-size: 0.9rem !important;
+    text-align: center;
+}
+
+
+/* =========================================
+   MODAL DE EXCLUSÃO
+========================================= */
+
+.modal .modal-title {
+    color: #263442;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.modal .modal-body {
+    color: #596675;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.modal .modal-body strong {
+    color: #263442;
+}
+
+.modal .modal-body small {
+    color: #89939e;
+}
+
+.modal .modal-footer {
+    border-top: 1px solid #edf0f3;
+}
+
+.modal .modal-footer .btn {
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .vc-selecao-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vc-selecao-total {
+        width: 100%;
+    }
+
+    .vc-selecao-form-container {
+        padding: 22px;
+    }
+
+    .vc-selecao-form-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vc-selecao-table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vc-selecao-table-heading .vc-selecao-primary-action {
+        width: 100%;
+    }
+
+    .vc-selecao-form-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .vc-selecao-form-actions a,
+    .vc-selecao-form-actions button {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .vc-selecao-form-container {
+        padding: 17px;
+    }
+
+    .vc-selecao-heading h2 {
+        font-size: 1.3rem;
+    }
+
+    .vc-selecao-table-heading {
+        padding: 17px;
+    }
+
+    .vc-selecao-table thead th,
+    .vc-selecao-table tbody td {
+        padding: 13px 12px;
+    }
+
+}

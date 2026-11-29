@@ -20,353 +20,365 @@
 
 <body class="vc-admin-page">
 
-<div class="vc-admin-layout">
+    <div class="vc-admin-layout">
 
-    <!-- ========================================
-         MENU LATERAL
-         ======================================== -->
+        <!-- MENU LATERAL -->
+        <aside class="vc-admin-sidebar">
 
-    <aside class="vc-admin-sidebar">
+            <a th:href="@{/virtualcup}" class="vc-admin-brand">
 
-        <!-- Marca -->
-        <a th:href="@{/virtualcup}" class="vc-admin-brand">
+                <span class="vc-admin-symbol">VC</span>
 
-            <span class="vc-admin-symbol">
-                VC
-            </span>
-
-            <span class="vc-admin-brand-name">
-                VirtualCup
-                <small>BRASIL 2027</small>
-            </span>
-
-        </a>
-
-
-        <!-- Perfil -->
-        <div class="vc-admin-profile">
-
-            <span class="vc-admin-avatar">
-                A
-            </span>
-
-            <div>
-                <strong>Administrador</strong>
-                <small>Perfil administrativo</small>
-            </div>
-
-        </div>
-
-
-        <!-- Navegação -->
-        <nav class="vc-admin-nav">
-
-            <span class="vc-admin-nav-title">
-                MENU PRINCIPAL
-            </span>
-
-            <a th:href="@{/virtualcup/admin/home}"
-               class="vc-admin-nav-link">
-
-                <span>▦</span>
-                Visão geral
-
-            </a>
-
-            <a th:href="@{/usuarios/listar}"
-               class="vc-admin-nav-link">
-
-                <span>♙</span>
-                Usuários
-
-            </a>
-
-
-            <span class="vc-admin-nav-title">
-                GERENCIAMENTO
-            </span>
-
-            <a th:href="@{/estadios/listar}"
-               class="vc-admin-nav-link active">
-
-                <span>◇</span>
-                Estádios
-
-            </a>
-
-            <span class="vc-admin-nav-disabled">
-
-                <span>⚑</span>
-                Seleções
-
-                <small>Em breve</small>
-
-            </span>
-
-            <span class="vc-admin-nav-disabled">
-
-                <span>◷</span>
-                Partidas
-
-                <small>Em breve</small>
-
-            </span>
-
-        </nav>
-
-
-        <!-- Parte inferior -->
-        <div class="vc-admin-sidebar-bottom">
-
-            <a th:href="@{/virtualcup}"
-               class="vc-admin-home-link">
-                ← Página inicial
-            </a>
-
-            <form th:action="@{/logout}" method="post">
-
-                <button type="submit" class="vc-admin-logout">
-                    ⇥ Sair do sistema
-                </button>
-
-            </form>
-
-        </div>
-
-    </aside>
-
-
-    <!-- ========================================
-         CONTEÚDO PRINCIPAL
-         ======================================== -->
-
-    <main class="vc-admin-main">
-
-
-        <!-- Cabeçalho -->
-        <header class="vc-admin-topbar">
-
-            <div>
-
-                <span class="vc-admin-eyebrow">
-                    VIRTUALCUP / GERENCIAMENTO
+                <span class="vc-admin-brand-name">
+                    VirtualCup
+                    <small>BRASIL 2027</small>
                 </span>
 
-                <h1>Gerenciamento de estádios</h1>
+            </a>
+
+            <!-- Perfil -->
+            <div class="vc-admin-profile">
+
+                <span class="vc-admin-avatar">A</span>
+
+                <div>
+                    <strong>Administrador</strong>
+                    <small>Perfil administrativo</small>
+                </div>
 
             </div>
 
-            <span class="vc-admin-role">
-                ADMIN
-            </span>
+            <!-- Navegação -->
+            <nav class="vc-admin-nav">
 
-        </header>
-
-
-        <!-- ========================================
-             APRESENTAÇÃO
-             ======================================== -->
-
-        <section class="vc-estadio-heading">
-
-            <div>
-
-                <h2>Estádios cadastrados</h2>
-
-                <p>
-                    Consulte e gerencie os estádios registrados
-                    na plataforma VirtualCup.
-                </p>
-
-            </div>
-
-
-            <!-- Quantidade de estádios -->
-            <div class="vc-estadio-total">
-
-                <span th:text="${#lists.size(estadios)}">
-                    0
+                <span class="vc-admin-nav-title">
+                    MENU PRINCIPAL
                 </span>
 
-                <small>
-                    Estádios registrados
-                </small>
+                <a th:href="@{/virtualcup/admin/home}"
+                   class="vc-admin-nav-link">
 
-            </div>
-
-        </section>
-
-
-        <!-- ========================================
-             MENSAGENS
-             ======================================== -->
-
-        <!-- Mensagem de sucesso -->
-        <div class="alert alert-success"
-             role="alert"
-             th:if="${mensagem != null}"
-             th:text="${mensagem}">
-
-        </div>
-
-
-        <!-- Mensagem de erro -->
-        <div class="alert alert-danger"
-             role="alert"
-             th:if="${erro != null}"
-             th:text="${erro}">
-
-        </div>
-
-
-        <!-- ========================================
-             LISTAGEM DE ESTÁDIOS
-             ======================================== -->
-
-        <section class="vc-estadio-table-container">
-
-
-            <!-- Cabeçalho da tabela -->
-            <div class="vc-estadio-table-heading">
-
-                <h3>Lista de estádios</h3>
-
-                <a th:href="@{/estadios/criar}"
-                   class="btn btn-vc-primary">
-
-                    + Cadastrar estádio
+                    <span>▦</span>
+                    Visão geral
 
                 </a>
 
+                <a th:href="@{/usuarios/listar}"
+                   class="vc-admin-nav-link">
+
+                    <span>♙</span>
+                    Usuários
+
+                </a>
+
+                <span class="vc-admin-nav-title">
+                    GERENCIAMENTO
+                </span>
+
+                <!-- Estádios ativo -->
+                <a th:href="@{/estadios/listar}"
+                   class="vc-admin-nav-link active">
+
+                    <span>◇</span>
+                    Estádios
+
+                </a>
+
+                <!-- Seleções -->
+                <a th:href="@{/selecoes/listar}"
+                   class="vc-admin-nav-link">
+
+                    <span>⚑</span>
+                    Seleções
+
+                </a>
+
+                <!-- Partidas -->
+                <a th:href="@{/partidas/listar}"
+                   class="vc-admin-nav-link">
+
+                    <span>◷</span>
+                    Partidas
+
+                </a>
+
+            </nav>
+
+            <!-- Parte inferior -->
+            <div class="vc-admin-sidebar-bottom">
+
+                <a th:href="@{/virtualcup}"
+                   class="vc-admin-home-link">
+
+                    ← Página inicial
+
+                </a>
+
+                <form th:action="@{/logout}" method="post">
+
+                    <button type="submit" class="vc-admin-logout">
+                        ⇥ Sair do sistema
+                    </button>
+
+                </form>
+
             </div>
 
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="vc-admin-main">
+
+            <!-- Cabeçalho -->
+            <header class="vc-admin-topbar">
+
+                <div>
+                    <span class="vc-admin-eyebrow">
+                        VIRTUALCUP / GERENCIAMENTO
+                    </span>
+
+                    <h1>Gerenciamento de estádios</h1>
+                </div>
+
+                <span class="vc-admin-role">
+                    ADMIN
+                </span>
+
+            </header>
+
+            <!-- Apresentação -->
+            <section class="vc-estadio-heading">
+
+                <div>
+                    <h2>Estádios cadastrados</h2>
+
+                    <p>
+                        Consulte, cadastre, edite e gerencie
+                        os estádios que recebem a competição.
+                    </p>
+                </div>
+
+                <div class="vc-estadio-total">
+
+                    <span class="vc-estadio-total-number"
+                          th:text="${#lists.size(estadios)}">
+                        0
+                    </span>
+
+                    <small>Estádios registrados</small>
+
+                </div>
+
+            </section>
+
+            <!-- Mensagem de sucesso -->
+            <div class="alert alert-success"
+                 role="alert"
+                 th:if="${mensagem != null}"
+                 th:text="${mensagem}">
+            </div>
+
+            <!-- Mensagem de erro -->
+            <div class="alert alert-danger"
+                 role="alert"
+                 th:if="${erro != null}"
+                 th:text="${erro}">
+            </div>
 
             <!-- Tabela -->
-            <div class="table-responsive">
+            <section class="vc-estadio-table-container">
 
-                <table class="table vc-estadio-table">
+                <div class="vc-estadio-table-heading">
 
+                    <div>
+                        <h3>Lista de estádios</h3>
 
-                    <!-- Cabeçalho -->
-                    <thead>
+                        <span>
+                            Gerenciamento de estádios
+                        </span>
+                    </div>
 
-                        <tr>
+                    <a th:href="@{/estadios/criar}"
+                       class="vc-estadio-primary-action">
+                        + Cadastrar estádio
+                    </a>
 
-                            <th>ID</th>
-                            <th>Nome do estádio</th>
-                            <th>País</th>
-                            <th>Cidade</th>
-                            <th>Capacidade</th>
-                            <th>Ações</th>
+                </div>
 
-                        </tr>
+                <div class="table-responsive">
 
-                    </thead>
+                    <table class="table vc-estadio-table">
 
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>País</th>
+                                <th>Cidade</th>
+                                <th>Capacidade</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
 
-                    <!-- Dados -->
-                    <tbody>
+                        <tbody>
 
+                            <!-- Estádios cadastrados -->
+                            <tr th:each="estadio : ${estadios}">
 
-                        <!-- Estádios cadastrados -->
-                        <tr th:each="estadio : ${estadios}">
+                                <td th:text="${estadio.idEstadio}">
+                                    1
+                                </td>
 
+                                <td class="vc-estadio-name"
+                                    th:text="${estadio.nomeEstadio}">
+                                    Estádio Nacional
+                                </td>
 
-                            <!-- ID -->
-                            <td th:text="${estadio.idEstadio}">
-                                1
-                            </td>
+                                <td th:text="${estadio.paisEstadio}">
+                                    Brasil
+                                </td>
 
+                                <td th:text="${estadio.cidadeEstadio}">
+                                    Brasília
+                                </td>
 
-                            <!-- Nome -->
-                            <td class="vc-estadio-name"
-                                th:text="${estadio.nomeEstadio}">
+                                <td th:text="${estadio.capacidadeEstadio}">
+                                    70000
+                                </td>
 
-                                Maracanã
+                                <!-- Ações -->
+                                <td>
 
-                            </td>
+                                    <!-- Editar -->
+                                    <a
+                                        th:href="@{/estadios/{id}/editar(id=${estadio.idEstadio})}"
+                                        class="vc-estadio-edit-action">
+                                        Editar
+                                    </a>
 
+                                    <!-- Excluir -->
+                                    <button
+                                        type="button"
+                                        class="btn btn-outline-danger btn-sm"
+                                        data-bs-toggle="modal"
+                                        th:data-bs-target="|#modalExcluir-${estadio.idEstadio}|">
+                                        Excluir
+                                    </button>
 
-                            <!-- País -->
-                            <td th:text="${estadio.paisEstadio}">
-                                Brasil
-                            </td>
+                                </td>
 
+                            </tr>
 
-                            <!-- Cidade -->
-                            <td th:text="${estadio.cidadeEstadio}">
-                                Rio de Janeiro
-                            </td>
+                            <!-- Nenhum estádio cadastrado -->
+                            <tr th:if="${#lists.isEmpty(estadios)}">
 
+                                <td colspan="6" class="vc-estadio-empty">
+                                    Nenhum estádio cadastrado.
+                                </td>
 
-                            <!-- Capacidade -->
-                            <td>
+                            </tr>
 
-                                <span th:text="${estadio.capacidadeEstadio}">
-                                    78838
-                                </span>
+                        </tbody>
 
-                                lugares
+                    </table>
 
-                            </td>
+                </div>
 
+            </section>
 
-                            <!-- Ações -->
-                            <td>
+            <!-- MODAIS DE CONFIRMAÇÃO DE EXCLUSÃO -->
+            <div th:each="estadio : ${estadios}">
 
-                                <a th:href="@{/estadios/{id}/editar(id=${estadio.idEstadio})}"
-                                   class="vc-estadio-edit-action">
+                <div
+                    class="modal fade"
+                    th:id="|modalExcluir-${estadio.idEstadio}|"
+                    tabindex="-1"
+                    aria-hidden="true">
 
-                                    Editar
+                    <div class="modal-dialog modal-dialog-centered">
 
-                                </a>
+                        <div class="modal-content">
 
-                            </td>
+                            <div class="modal-header">
 
-                        </tr>
+                                <h5 class="modal-title">
+                                    Confirmar exclusão
+                                </h5>
 
+                                <button
+                                    type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal"
+                                    aria-label="Fechar">
+                                </button>
 
-                        <!-- Nenhum estádio cadastrado -->
-                        <tr th:if="${#lists.isEmpty(estadios)}">
+                            </div>
 
-                            <td colspan="6"
-                                class="vc-estadio-empty">
+                            <div class="modal-body">
 
-                                Nenhum estádio cadastrado até o momento.
+                                <p>
+                                    Tem certeza de que deseja excluir o estádio
+                                    <strong th:text="${estadio.nomeEstadio}">
+                                        Estádio Nacional
+                                    </strong>?
+                                </p>
 
-                            </td>
+                                <small>
+                                    Essa operação não poderá ser desfeita.
+                                </small>
 
-                        </tr>
+                            </div>
 
+                            <div class="modal-footer">
 
-                    </tbody>
+                                <button
+                                    type="button"
+                                    class="btn btn-secondary"
+                                    data-bs-dismiss="modal">
+                                    Cancelar
+                                </button>
 
-                </table>
+                                <form
+                                    th:action="@{/estadios/{id}/excluir(id=${estadio.idEstadio})}"
+                                    method="post">
+
+                                    <button type="submit"
+                                            class="btn btn-danger">
+                                        Confirmar exclusão
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
 
             </div>
 
-        </section>
+            <!-- Rodapé -->
+            <footer class="vc-admin-footer">
 
+                <p>
+                    VirtualCup — Copa do Mundo Feminina de 2027.
+                </p>
 
-        <!-- ========================================
-             RODAPÉ
-             ======================================== -->
+                <p>
+                    Gerenciamento administrativo de estádios.
+                </p>
 
-        <footer class="vc-admin-footer">
+            </footer>
 
-            <p>
-                VirtualCup — Copa do Mundo Feminina de 2027.
-            </p>
+        </main>
 
-            <p>
-                Gerenciamento administrativo de estádios.
-            </p>
+    </div>
 
-        </footer>
-
-    </main>
-
-</div>
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js">
+    </script>
 
 </body>
 </html>

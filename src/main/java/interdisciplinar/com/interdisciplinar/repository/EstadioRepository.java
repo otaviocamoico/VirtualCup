@@ -4,6 +4,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import interdisciplinar.com.interdisciplinar.entity.Estadio;
 
-public interface EstadioRepository extends JpaRepository<Estadio, Integer>{
+public interface EstadioRepository extends JpaRepository<Estadio, Integer> {
 
 }

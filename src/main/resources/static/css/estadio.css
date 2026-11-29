@@ -1,14 +1,14 @@
 
 /* ========================================
    GERENCIAMENTO DE ESTÁDIOS - VIRTUALCUP
-   ======================================== */
+======================================== */
 
 
 /* ========================================
    APRESENTAÇÃO DA PÁGINA
-   ======================================== */
+======================================== */
 
-   .vc-estadio-heading {
+.vc-estadio-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -37,7 +37,7 @@
 
 /* ========================================
    FORMULÁRIO DE CADASTRO
-   ======================================== */
+======================================== */
 
 .vc-estadio-form-container {
     max-width: 850px;
@@ -46,10 +46,10 @@
 
     background-color: #FFFFFF;
 
-    border: 1px solid rgba(18,59,43,0.08);
+    border: 1px solid rgba(18, 59, 43, 0.08);
     border-radius: 10px;
 
-    box-shadow: 0 5px 20px rgba(18,59,43,0.035);
+    box-shadow: 0 5px 20px rgba(18, 59, 43, 0.035);
 }
 
 .vc-estadio-form-heading {
@@ -118,7 +118,7 @@
 .vc-estadio-form-container .form-control:focus {
     border-color: var(--vc-green);
 
-    box-shadow: 0 0 0 3px rgba(8,116,67,0.1);
+    box-shadow: 0 0 0 3px rgba(8, 116, 67, 0.1);
 }
 
 
@@ -173,7 +173,7 @@
 
 /* ========================================
    CONTADOR DE ESTÁDIOS
-   ======================================== */
+======================================== */
 
 .vc-estadio-total {
     min-width: 175px;
@@ -192,7 +192,7 @@
 }
 
 .vc-estadio-total span {
-    color: var(--vc-green);
+    color: #202a35;
 
     font-size: 30px;
     font-weight: 800;
@@ -209,21 +209,23 @@
 
 /* ========================================
    CONTAINER DA TABELA
-   ======================================== */
+======================================== */
 
 .vc-estadio-table-container {
     overflow: hidden;
 
     background-color: #FFFFFF;
 
-    border: 1px solid rgba(18,59,43,0.09);
+    border: 1px solid rgba(18, 59, 43, 0.09);
     border-radius: 11px;
 
-    box-shadow: 0 5px 20px rgba(18,59,43,0.035);
+    box-shadow: 0 5px 20px rgba(18, 59, 43, 0.035);
 }
 
 
-/* Cabeçalho da tabela */
+/* ========================================
+   CABEÇALHO DA TABELA
+======================================== */
 
 .vc-estadio-table-heading {
     display: flex;
@@ -237,7 +239,7 @@
 }
 
 .vc-estadio-table-heading h3 {
-    margin: 0;
+    margin: 0 0 5px;
 
     color: var(--vc-green-dark);
 
@@ -245,17 +247,72 @@
     font-weight: bold;
 }
 
-.vc-estadio-table-heading .btn {
-    padding: 10px 15px;
 
-    font-size: 11px;
-    font-weight: bold;
+/* Texto abaixo do título */
+
+.vc-estadio-table-heading span {
+    display: block;
+
+    color: #89939e;
+
+    font-size: 0.8rem;
+    font-weight: normal;
+}
+
+
+/* ========================================
+   BOTÃO CADASTRAR ESTÁDIO
+   PADRÃO DE SELEÇÕES E PARTIDAS
+======================================== */
+
+.vc-estadio-table-heading a.vc-estadio-primary-action {
+    min-height: 42px;
+
+    padding: 10px 19px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    color: #ffffff;
+
+    font-size: 0.86rem;
+    font-weight: 650;
+
+    text-decoration: none;
+
+    background: #233d59;
+
+    border: 1px solid #233d59;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.vc-estadio-table-heading a.vc-estadio-primary-action:hover {
+    color: #ffffff;
+
+    background: #182d44;
+
+    border-color: #182d44;
+}
+
+.vc-estadio-table-heading a.vc-estadio-primary-action:focus-visible {
+    outline: 3px solid rgba(35, 61, 89, 0.2);
+    outline-offset: 3px;
 }
 
 
 /* ========================================
    TABELA DE ESTÁDIOS
-   ======================================== */
+======================================== */
 
 .vc-estadio-table {
     width: 100%;
@@ -305,7 +362,7 @@
 
 /* Efeito ao passar o mouse */
 
-.vc-estadio-table tbody tr:not(:last-child):hover td {
+.vc-estadio-table tbody tr:hover td {
     background-color: #F8FAF8;
 }
 
@@ -320,12 +377,75 @@
 
 /* Capacidade */
 
+.vc-estadio-table td:nth-child(5) {
+    white-space: nowrap;
+}
+
+
+/* Coluna de ações */
+
 .vc-estadio-table td:last-child {
     white-space: nowrap;
 }
 
 
-/* Nenhum estádio cadastrado */
+/* ========================================
+   BOTÃO DE EDIÇÃO
+======================================== */
+
+.vc-estadio-edit-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 11px;
+
+    border: 1px solid #DDE5DE;
+    border-radius: 6px;
+
+    background-color: #FFFFFF;
+
+    color: var(--vc-green-dark);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: 0.2s;
+}
+
+.vc-estadio-edit-action:hover {
+    border-color: var(--vc-green);
+    background-color: #F0F7F2;
+
+    color: var(--vc-green);
+}
+
+
+/* ========================================
+   BOTÃO DE EXCLUSÃO
+======================================== */
+
+.vc-estadio-table .btn-outline-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 11px;
+
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    transition: 0.2s;
+}
+
+
+/* ========================================
+   NENHUM ESTÁDIO CADASTRADO
+======================================== */
 
 .vc-estadio-empty {
     padding: 35px 20px !important;
@@ -340,7 +460,7 @@
 
 /* ========================================
    RESPONSIVIDADE
-   ======================================== */
+======================================== */
 
 @media (max-width: 992px) {
 
@@ -349,6 +469,7 @@
     }
 
 }
+
 
 @media (max-width: 768px) {
 
@@ -370,11 +491,12 @@
         flex-direction: column;
     }
 
-    .vc-estadio-table-heading .btn {
+    .vc-estadio-table-heading a.vc-estadio-primary-action {
         width: 100%;
     }
 
 }
+
 
 @media (max-width: 480px) {
 

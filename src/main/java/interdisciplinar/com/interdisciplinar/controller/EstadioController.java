@@ -26,7 +26,10 @@ public class EstadioController {
         this.estadioService = estadioService;
     }
 
-    // Cadastrar estádio
+    // =========================================
+    // CADASTRAR ESTÁDIO
+    // =========================================
+
     @PostMapping("/salvar")
     public String salvar(
             @ModelAttribute("estadio") Estadio estadio,
@@ -42,7 +45,10 @@ public class EstadioController {
         return "redirect:/estadios/listar";
     }
 
-    // Listar estádios
+    // =========================================
+    // LISTAR ESTÁDIOS
+    // =========================================
+
     @GetMapping("/listar")
     public String listar(Model model) {
 
@@ -53,7 +59,10 @@ public class EstadioController {
         return "estadio/listarEstadios";
     }
 
-    // Abrir formulário de cadastro
+    // =========================================
+    // ABRIR FORMULÁRIO DE CADASTRO
+    // =========================================
+
     @GetMapping("/criar")
     public String criarForm(Model model) {
 
@@ -63,7 +72,10 @@ public class EstadioController {
         return "estadio/formularioEstadio";
     }
 
-    // Abrir formulário de edição
+    // =========================================
+    // ABRIR FORMULÁRIO DE EDIÇÃO
+    // =========================================
+
     @GetMapping("/{id}/editar")
     public String editarForm(
             @PathVariable("id") Integer id,
@@ -88,7 +100,10 @@ public class EstadioController {
         return "estadio/formularioEstadio";
     }
 
-    // Atualizar estádio
+    // =========================================
+    // ATUALIZAR ESTÁDIO
+    // =========================================
+
     @PostMapping("/{id}/atualizar")
     public String atualizar(
             @PathVariable("id") Integer id,
@@ -114,6 +129,46 @@ public class EstadioController {
             "mensagem",
             "Estádio atualizado com sucesso!"
         );
+
+        return "redirect:/estadios/listar";
+    }
+
+    // =========================================
+    // EXCLUIR ESTÁDIO
+    // =========================================
+
+    @PostMapping("/{id}/excluir")
+    public String excluir(
+            @PathVariable("id") Integer id,
+            RedirectAttributes redirectAttributes) {
+
+        if (!estadioService.existsById(id)) {
+
+            redirectAttributes.addFlashAttribute(
+                "erro",
+                "Não foi possível excluir: estádio não encontrado."
+            );
+
+            return "redirect:/estadios/listar";
+        }
+
+        try {
+
+            estadioService.deleteById(id);
+
+            redirectAttributes.addFlashAttribute(
+                "mensagem",
+                "Estádio excluído com sucesso!"
+            );
+
+        } catch (IllegalArgumentException e) {
+
+            redirectAttributes.addFlashAttribute(
+                "erro",
+                e.getMessage()
+            );
+
+        }
 
         return "redirect:/estadios/listar";
     }

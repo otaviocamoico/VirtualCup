@@ -27,7 +27,6 @@ public class SecurityConfig {
                 "/js/**",
                 "/img/**",
                 "/copas/**",
-                "/partidas/**",
                 "/virtualcup"
             ).permitAll()
 
@@ -47,6 +46,16 @@ public class SecurityConfig {
             // Gerenciamento de estádios: somente ADMIN
             .requestMatchers(
                 "/estadios/**"
+            ).hasRole("ADMIN")
+
+            // Gerenciamento de seleções: somente ADMIN
+            .requestMatchers(
+                "/selecoes/**"
+            ).hasRole("ADMIN")
+
+            // Gerenciamento de partidas: somente ADMIN
+            .requestMatchers(
+                "/partidas/**"
             ).hasRole("ADMIN")
 
             // Demais áreas administrativas

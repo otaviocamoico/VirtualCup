@@ -1,0 +1,580 @@
+
+/* =========================================
+   PÁGINAS DE GERENCIAMENTO DE PARTIDAS
+========================================= */
+
+/* =========================================
+   CABEÇALHO DA PÁGINA
+========================================= */
+
+.vc-partida-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 32px 0 26px;
+}
+
+.vc-partida-heading h2 {
+    margin: 0 0 8px;
+    color: #202a35;
+    font-size: 1.55rem;
+    font-weight: 700;
+}
+
+.vc-partida-heading p {
+    margin: 0;
+    color: #788492;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   CONTADOR DE PARTIDAS
+========================================= */
+
+.vc-partida-total {
+    min-width: 165px;
+    padding: 17px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: #ffffff;
+    border: 1px solid #e5e9ee;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(25, 40, 60, 0.04);
+}
+
+.vc-partida-total span {
+    color: #202a35;
+    font-size: 1.7rem;
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+.vc-partida-total small {
+    color: #788492;
+    font-size: 0.78rem;
+    text-align: center;
+}
+
+
+/* =========================================
+   CONTAINER DO FORMULÁRIO
+========================================= */
+
+.vc-partida-form-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e5e9ee;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(25, 40, 60, 0.04);
+}
+
+.vc-partida-form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.vc-partida-form-header h3 {
+    margin: 0;
+    color: #202a35;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.vc-partida-form-header span {
+    color: #8a949f;
+    font-size: 0.78rem;
+}
+
+
+/* =========================================
+   ESTRUTURA DO FORMULÁRIO
+========================================= */
+
+.vc-partida-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.vc-partida-form-group {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.vc-partida-form-group label {
+    color: #354252;
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+.vc-partida-form-group .form-control,
+.vc-partida-form-group .form-select {
+    min-height: 47px;
+    padding: 11px 14px;
+    color: #263442;
+    font-size: 0.92rem;
+    border: 1px solid #dce2e8;
+    border-radius: 8px;
+    background-color: #ffffff;
+    box-shadow: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vc-partida-form-group .form-control::placeholder {
+    color: #a5adb6;
+}
+
+.vc-partida-form-group .form-control:focus,
+.vc-partida-form-group .form-select:focus {
+    border-color: #426b91;
+    box-shadow: 0 0 0 3px rgba(66, 107, 145, 0.12);
+}
+
+.vc-partida-form-group small {
+    color: #89939e;
+    font-size: 0.78rem;
+}
+
+
+/* =========================================
+   SEÇÕES DE SELEÇÕES E PLACAR
+========================================= */
+
+.vc-partida-teams-section,
+.vc-partida-score-section {
+    padding: 23px;
+    background: #f8fafb;
+    border: 1px solid #e8edf1;
+    border-radius: 11px;
+}
+
+.vc-partida-teams-section h4,
+.vc-partida-score-section h4 {
+    margin: 0 0 7px;
+    color: #263442;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.vc-partida-teams-section > p,
+.vc-partida-score-section > p {
+    margin: 0 0 21px;
+    color: #89939e;
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   SELEÇÕES PARTICIPANTES
+========================================= */
+
+.vc-partida-teams-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+
+/* =========================================
+   PLACAR
+========================================= */
+
+.vc-partida-score-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: end;
+    gap: 20px;
+}
+
+.vc-partida-score-separator {
+    padding-bottom: 12px;
+    color: #536476;
+    font-size: 1.25rem;
+    font-weight: 750;
+}
+
+.vc-partida-score-help {
+    display: block;
+    margin-top: 13px;
+    color: #89939e;
+    font-size: 0.78rem;
+}
+
+
+/* =========================================
+   AVISOS DO FORMULÁRIO
+========================================= */
+
+.vc-partida-form-warning {
+    margin-top: 10px;
+    padding: 11px 13px;
+    color: #755b20;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    background: #fff8e8;
+    border: 1px solid #f2e3bc;
+    border-radius: 7px;
+}
+
+
+/* =========================================
+   BOTÕES DO FORMULÁRIO
+========================================= */
+
+.vc-partida-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 22px;
+    margin-top: 5px;
+    border-top: 1px solid #edf0f3;
+}
+
+.vc-partida-primary-action {
+    min-height: 42px;
+    padding: 10px 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: #ffffff;
+    font-size: 0.86rem;
+    font-weight: 650;
+    text-decoration: none;
+    background: #233d59;
+    border: 1px solid #233d59;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.vc-partida-primary-action:hover {
+    color: #ffffff;
+    background: #182d44;
+    border-color: #182d44;
+}
+
+.vc-partida-secondary-action {
+    min-height: 42px;
+    padding: 10px 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #596675;
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+    background: #ffffff;
+    border: 1px solid #dce2e8;
+    border-radius: 8px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.vc-partida-secondary-action:hover {
+    color: #354252;
+    background: #f5f7f9;
+    border-color: #c7d0d9;
+}
+
+
+/* =========================================
+   CONTAINER DA TABELA
+========================================= */
+
+.vc-partida-table-container {
+    width: 100%;
+    margin-top: 10px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e5e9ee;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(25, 40, 60, 0.04);
+}
+
+.vc-partida-table-heading {
+    min-height: 85px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.vc-partida-table-heading h3 {
+    margin: 0 0 5px;
+    color: #202a35;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.vc-partida-table-heading span {
+    color: #89939e;
+    font-size: 0.8rem;
+}
+
+
+/* =========================================
+   TABELA DE PARTIDAS
+========================================= */
+
+.vc-partida-table {
+    width: 100%;
+    margin: 0;
+    vertical-align: middle;
+}
+
+.vc-partida-table thead th {
+    padding: 15px 16px;
+    color: #697685;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.035em;
+    white-space: nowrap;
+    background: #f8fafb;
+    border-bottom: 1px solid #e8edf1;
+}
+
+.vc-partida-table tbody td {
+    padding: 16px;
+    color: #596675;
+    font-size: 0.84rem;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.vc-partida-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.vc-partida-table tbody tr:hover {
+    background: #fafbfd;
+}
+
+.vc-partida-date {
+    white-space: nowrap;
+}
+
+.vc-partida-team {
+    color: #263442 !important;
+    font-weight: 650;
+}
+
+.vc-partida-score {
+    color: #233d59 !important;
+    font-size: 0.95rem !important;
+    font-weight: 750;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.vc-partida-stadium {
+    min-width: 140px;
+}
+
+.vc-partida-phase {
+    padding: 5px 9px;
+    display: inline-block;
+    color: #476887;
+    font-size: 0.74rem;
+    font-weight: 650;
+    background: #eef4f9;
+    border: 1px solid #dce8f2;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   AÇÕES DA TABELA
+========================================= */
+
+.vc-partida-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+
+/* Botão editar */
+
+.vc-partida-edit-action {
+    min-height: 31px;
+    padding: 6px 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #365f83;
+    font-size: 0.76rem;
+    font-weight: 650;
+    text-decoration: none;
+    background: #eef4f9;
+    border: 1px solid #dce8f2;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+}
+
+.vc-partida-edit-action:hover {
+    color: #244663;
+    background: #e1ecf5;
+}
+
+
+/* Botão excluir */
+
+.vc-partida-table .vc-partida-delete-action {
+    min-height: 31px;
+    padding: 5px 10px;
+    font-size: 0.76rem;
+    font-weight: 650;
+    border-radius: 6px;
+}
+
+.vc-partida-table .btn-outline-danger:hover {
+    color: #ffffff;
+}
+
+
+/* =========================================
+   ESTADO VAZIO
+========================================= */
+
+.vc-partida-empty {
+    padding: 42px 20px !important;
+    color: #8a949f !important;
+    font-size: 0.9rem !important;
+    text-align: center;
+}
+
+
+/* =========================================
+   MODAL DE EXCLUSÃO
+========================================= */
+
+.modal .modal-title {
+    color: #263442;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.modal .modal-body {
+    color: #596675;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.modal .modal-body strong {
+    color: #263442;
+}
+
+.modal .modal-body small {
+    color: #89939e;
+}
+
+.modal .modal-footer {
+    border-top: 1px solid #edf0f3;
+}
+
+.modal .modal-footer .btn {
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .vc-partida-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vc-partida-total {
+        width: 100%;
+    }
+
+    .vc-partida-form-container {
+        padding: 22px;
+    }
+
+    .vc-partida-form-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vc-partida-teams-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vc-partida-table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vc-partida-table-heading .vc-partida-primary-action {
+        width: 100%;
+    }
+
+    .vc-partida-form-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .vc-partida-form-actions a,
+    .vc-partida-form-actions button {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .vc-partida-form-container {
+        padding: 17px;
+    }
+
+    .vc-partida-heading h2 {
+        font-size: 1.3rem;
+    }
+
+    .vc-partida-teams-section,
+    .vc-partida-score-section {
+        padding: 17px;
+    }
+
+    .vc-partida-score-grid {
+        gap: 10px;
+    }
+
+    .vc-partida-table-heading {
+        padding: 17px;
+    }
+
+    .vc-partida-table thead th,
+    .vc-partida-table tbody td {
+        padding: 13px 12px;
+    }
+
+}

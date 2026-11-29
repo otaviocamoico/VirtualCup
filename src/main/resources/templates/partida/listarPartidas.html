@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gerenciar Partidas | VirtualCup</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <link rel="stylesheet" th:href="@{/css/partida.css}">
+</head>
+
+<body class="vc-admin-page">
+
+    <div class="vc-admin-layout">
+
+        <!-- MENU LATERAL -->
+        <aside class="vc-admin-sidebar">
+
+            <a th:href="@{/virtualcup}" class="vc-admin-brand">
+
+                <span class="vc-admin-symbol">
+                    VC
+                </span>
+
+                <span class="vc-admin-brand-name">
+                    VirtualCup
+                    <small>BRASIL 2027</small>
+                </span>
+
+            </a>
+
+            <!-- Perfil -->
+            <div class="vc-admin-profile">
+
+                <span class="vc-admin-avatar">A</span>
+
+                <div>
+                    <strong>Administrador</strong>
+                    <small>Perfil administrativo</small>
+                </div>
+
+            </div>
+
+            <!-- Navegação -->
+            <nav class="vc-admin-nav">
+
+                <span class="vc-admin-nav-title">
+                    MENU PRINCIPAL
+                </span>
+
+                <a th:href="@{/virtualcup/admin/home}"
+                   class="vc-admin-nav-link">
+                    <span>▦</span>
+                    Visão geral
+                </a>
+
+                <a th:href="@{/usuarios/listar}"
+                   class="vc-admin-nav-link">
+                    <span>♙</span>
+                    Usuários
+                </a>
+
+                <span class="vc-admin-nav-title">
+                    GERENCIAMENTO
+                </span>
+
+                <a th:href="@{/estadios/listar}"
+                   class="vc-admin-nav-link">
+                    <span>◇</span>
+                    Estádios
+                </a>
+
+                <a th:href="@{/selecoes/listar}"
+                   class="vc-admin-nav-link">
+                    <span>⚑</span>
+                    Seleções
+                </a>
+
+                <a th:href="@{/partidas/listar}"
+                   class="vc-admin-nav-link active">
+                    <span>◷</span>
+                    Partidas
+                </a>
+
+            </nav>
+
+            <!-- Parte inferior -->
+            <div class="vc-admin-sidebar-bottom">
+
+                <a th:href="@{/virtualcup}"
+                   class="vc-admin-home-link">
+                    ← Página inicial
+                </a>
+
+                <form th:action="@{/logout}" method="post">
+
+                    <button type="submit" class="vc-admin-logout">
+                        ⇥ Sair do sistema
+                    </button>
+
+                </form>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="vc-admin-main">
+
+            <!-- Cabeçalho -->
+            <header class="vc-admin-topbar">
+
+                <div>
+                    <span class="vc-admin-eyebrow">
+                        VIRTUALCUP / GERENCIAMENTO
+                    </span>
+
+                    <h1>Gerenciamento de partidas</h1>
+                </div>
+
+                <span class="vc-admin-role">
+                    ADMIN
+                </span>
+
+            </header>
+
+            <!-- Apresentação -->
+            <section class="vc-partida-heading">
+
+                <div>
+                    <h2>Partidas cadastradas</h2>
+
+                    <p>
+                        Consulte, cadastre, edite e gerencie
+                        os confrontos da competição.
+                    </p>
+                </div>
+
+                <div class="vc-partida-total">
+
+                    <span th:text="${#lists.size(partidas)}">
+                        0
+                    </span>
+
+                    <small>Partidas registradas</small>
+
+                </div>
+
+            </section>
+
+            <!-- Mensagem de sucesso -->
+            <div class="alert alert-success"
+                 role="alert"
+                 th:if="${mensagem != null}"
+                 th:text="${mensagem}">
+            </div>
+
+            <!-- Mensagem de erro -->
+            <div class="alert alert-danger"
+                 role="alert"
+                 th:if="${erro != null}"
+                 th:text="${erro}">
+            </div>
+
+            <!-- Tabela -->
+            <section class="vc-partida-table-container">
+
+                <div class="vc-partida-table-heading">
+
+                    <div>
+                        <h3>Lista de partidas</h3>
+
+                        <span>
+                            Gerenciamento dos confrontos
+                        </span>
+                    </div>
+
+                    <a th:href="@{/partidas/criar}"
+                       class="vc-partida-primary-action">
+                        + Cadastrar partida
+                    </a>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table vc-partida-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Data e horário</th>
+                                <th>Fase</th>
+                                <th>Seleção A</th>
+                                <th>Placar</th>
+                                <th>Seleção B</th>
+                                <th>Estádio</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <!-- Partidas cadastradas -->
+                            <tr th:each="partida : ${partidas}">
+
+                                <td th:text="${partida.idPartida}">
+                                    1
+                                </td>
+
+                                <td class="vc-partida-date"
+                                    th:text="${partida.dhPartida != null ? #temporals.format(partida.dhPartida, 'dd/MM/yyyy HH:mm') : '-'}">
+                                    20/06/2027 16:00
+                                </td>
+
+                                <td>
+                                    <span class="vc-partida-phase"
+                                          th:text="${partida.fasePartida}">
+                                        Fase de grupos
+                                    </span>
+                                </td>
+
+                                <td class="vc-partida-team"
+                                    th:text="${partida.selecaoA.nomeSelecao}">
+                                    Brasil
+                                </td>
+
+                                <td class="vc-partida-score"
+                                    th:text="|${partida.golsaPartida} x ${partida.golsbPartida}|">
+                                    2 x 1
+                                </td>
+
+                                <td class="vc-partida-team"
+                                    th:text="${partida.selecaoB.nomeSelecao}">
+                                    Argentina
+                                </td>
+
+                                <td class="vc-partida-stadium"
+                                    th:text="${partida.estadio.nomeEstadio}">
+                                    Estádio Nacional
+                                </td>
+
+                                <!-- Ações -->
+                                <td class="vc-partida-actions">
+
+                                    <!-- Editar -->
+                                    <a
+                                        th:href="@{/partidas/{id}/editar(id=${partida.idPartida})}"
+                                        class="vc-partida-edit-action">
+                                        Editar
+                                    </a>
+
+                                    <!-- Excluir -->
+                                    <button
+                                        type="button"
+                                        class="btn btn-outline-danger btn-sm vc-partida-delete-action"
+                                        data-bs-toggle="modal"
+                                        th:data-bs-target="|#modalExcluir-${partida.idPartida}|">
+                                        Excluir
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+                            <!-- Nenhuma partida cadastrada -->
+                            <tr th:if="${#lists.isEmpty(partidas)}">
+
+                                <td colspan="8" class="vc-partida-empty">
+                                    Nenhuma partida cadastrada.
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- MODAIS DE CONFIRMAÇÃO DE EXCLUSÃO -->
+            <div th:each="partida : ${partidas}">
+
+                <div
+                    class="modal fade"
+                    th:id="|modalExcluir-${partida.idPartida}|"
+                    tabindex="-1"
+                    aria-hidden="true">
+
+                    <div class="modal-dialog modal-dialog-centered">
+
+                        <div class="modal-content">
+
+                            <div class="modal-header">
+
+                                <h5 class="modal-title">
+                                    Confirmar exclusão
+                                </h5>
+
+                                <button
+                                    type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal"
+                                    aria-label="Fechar">
+                                </button>
+
+                            </div>
+
+                            <div class="modal-body">
+
+                                <p>
+                                    Tem certeza de que deseja excluir a partida
+                                    entre
+
+                                    <strong th:text="${partida.selecaoA.nomeSelecao}">
+                                        Brasil
+                                    </strong>
+
+                                    e
+
+                                    <strong th:text="${partida.selecaoB.nomeSelecao}">
+                                        Argentina
+                                    </strong>?
+                                </p>
+
+                                <small>
+                                    Essa operação não poderá ser desfeita.
+                                </small>
+
+                            </div>
+
+                            <div class="modal-footer">
+
+                                <button
+                                    type="button"
+                                    class="btn btn-secondary"
+                                    data-bs-dismiss="modal">
+                                    Cancelar
+                                </button>
+
+                                <form
+                                    th:action="@{/partidas/{id}/excluir(id=${partida.idPartida})}"
+                                    method="post">
+
+                                    <button type="submit"
+                                            class="btn btn-danger">
+                                        Confirmar exclusão
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Rodapé -->
+            <footer class="vc-admin-footer">
+
+                <p>
+                    VirtualCup — Copa do Mundo Feminina de 2027.
+                </p>
+
+                <p>
+                    Gerenciamento administrativo de partidas.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+</body>
+</html>

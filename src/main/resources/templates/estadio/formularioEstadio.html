@@ -24,10 +24,7 @@
 
 <div class="vc-admin-layout">
 
-    <!-- ========================================
-         MENU LATERAL
-         ======================================== -->
-
+    <!-- MENU LATERAL -->
     <aside class="vc-admin-sidebar">
 
         <!-- Marca -->
@@ -44,7 +41,6 @@
 
         </a>
 
-
         <!-- Perfil -->
         <div class="vc-admin-profile">
 
@@ -58,7 +54,6 @@
             </div>
 
         </div>
-
 
         <!-- Navegação -->
         <nav class="vc-admin-nav">
@@ -83,11 +78,11 @@
 
             </a>
 
-
             <span class="vc-admin-nav-title">
                 GERENCIAMENTO
             </span>
 
+            <!-- Estádios ativo -->
             <a th:href="@{/estadios/listar}"
                class="vc-admin-nav-link active">
 
@@ -96,26 +91,25 @@
 
             </a>
 
-            <span class="vc-admin-nav-disabled">
+            <!-- Seleções disponível -->
+            <a th:href="@{/selecoes/listar}"
+               class="vc-admin-nav-link">
 
                 <span>⚑</span>
                 Seleções
 
-                <small>Em breve</small>
+            </a>
 
-            </span>
-
-            <span class="vc-admin-nav-disabled">
+            <!-- Partidas disponível -->
+            <a th:href="@{/partidas/listar}"
+               class="vc-admin-nav-link">
 
                 <span>◷</span>
                 Partidas
 
-                <small>Em breve</small>
-
-            </span>
+            </a>
 
         </nav>
-
 
         <!-- Parte inferior -->
         <div class="vc-admin-sidebar-bottom">
@@ -137,13 +131,8 @@
 
     </aside>
 
-
-    <!-- ========================================
-         CONTEÚDO PRINCIPAL
-         ======================================== -->
-
+    <!-- CONTEÚDO PRINCIPAL -->
     <main class="vc-admin-main">
-
 
         <!-- Cabeçalho -->
         <header class="vc-admin-topbar">
@@ -166,7 +155,6 @@
 
         </header>
 
-
         <!-- Apresentação -->
         <section class="vc-estadio-heading">
 
@@ -184,11 +172,7 @@
 
         </section>
 
-
-        <!-- ========================================
-             FORMULÁRIO
-             ======================================== -->
-
+        <!-- FORMULÁRIO -->
         <section class="vc-estadio-form-container">
 
             <div class="vc-estadio-form-heading">
@@ -203,11 +187,9 @@
 
             </div>
 
-
             <form th:action="${modoEdicao} ? @{/estadios/{id}/atualizar(id=${estadio.idEstadio})} : @{/estadios/salvar}"
                   th:object="${estadio}"
                   method="post">
-
 
                 <!-- Nome do estádio -->
                 <div class="mb-4">
@@ -220,12 +202,11 @@
                            class="form-control"
                            id="nomeEstadio"
                            th:field="*{nomeEstadio}"
-                           maxlength="100"
+                           maxlength="40"
                            placeholder="Ex.: Maracanã"
                            required>
 
                 </div>
-
 
                 <!-- País -->
                 <div class="mb-4">
@@ -244,7 +225,6 @@
 
                 </div>
 
-
                 <!-- Cidade -->
                 <div class="mb-4">
 
@@ -261,7 +241,6 @@
                            required>
 
                 </div>
-
 
                 <!-- Capacidade -->
                 <div class="mb-4">
@@ -285,7 +264,6 @@
 
                 </div>
 
-
                 <!-- Botões -->
                 <div class="vc-estadio-form-actions">
 
@@ -308,11 +286,7 @@
 
         </section>
 
-
-        <!-- ========================================
-             RODAPÉ
-             ======================================== -->
-
+        <!-- RODAPÉ -->
         <footer class="vc-admin-footer">
 
             <p>

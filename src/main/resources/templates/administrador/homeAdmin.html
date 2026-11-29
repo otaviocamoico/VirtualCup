@@ -38,7 +38,6 @@
 
             </a>
 
-
             <!-- Identificação -->
             <div class="vc-admin-profile">
 
@@ -52,7 +51,6 @@
                 </div>
 
             </div>
-
 
             <!-- Navegação -->
             <nav class="vc-admin-nav">
@@ -77,12 +75,11 @@
 
                 </a>
 
-
                 <span class="vc-admin-nav-title">
                     GERENCIAMENTO
                 </span>
 
-                <!-- Estádios disponível -->
+                <!-- Estádios -->
                 <a th:href="@{/estadios/listar}"
                    class="vc-admin-nav-link">
 
@@ -92,27 +89,24 @@
                 </a>
 
                 <!-- Seleções -->
-                <span class="vc-admin-nav-disabled">
+                <a th:href="@{/selecoes/listar}"
+                   class="vc-admin-nav-link">
 
                     <span>⚑</span>
                     Seleções
 
-                    <small>Em breve</small>
-
-                </span>
+                </a>
 
                 <!-- Partidas -->
-                <span class="vc-admin-nav-disabled">
+                <a th:href="@{/partidas/listar}"
+                   class="vc-admin-nav-link">
 
                     <span>◷</span>
                     Partidas
 
-                    <small>Em breve</small>
-
-                </span>
+                </a>
 
             </nav>
-
 
             <!-- Parte inferior -->
             <div class="vc-admin-sidebar-bottom">
@@ -136,7 +130,6 @@
 
         </aside>
 
-
         <!-- CONTEÚDO PRINCIPAL -->
         <main class="vc-admin-main">
 
@@ -158,7 +151,6 @@
                 </span>
 
             </header>
-
 
             <!-- Apresentação -->
             <section class="vc-admin-welcome">
@@ -186,7 +178,6 @@
 
             </section>
 
-
             <!-- Funcionalidades -->
             <section class="vc-admin-section">
 
@@ -203,7 +194,6 @@
                     </div>
 
                 </div>
-
 
                 <div class="row g-4">
 
@@ -236,7 +226,6 @@
 
                     </div>
 
-
                     <!-- ESTÁDIOS -->
                     <div class="col-md-6 col-xl-3">
 
@@ -266,18 +255,18 @@
 
                     </div>
 
-
                     <!-- SELEÇÕES -->
                     <div class="col-md-6 col-xl-3">
 
-                        <div class="vc-admin-card">
+                        <a th:href="@{/selecoes/listar}"
+                           class="vc-admin-card">
 
                             <span class="vc-admin-card-icon">
                                 ⚑
                             </span>
 
-                            <span class="vc-admin-card-status pending">
-                                EM BREVE
+                            <span class="vc-admin-card-status">
+                                DISPONÍVEL
                             </span>
 
                             <h3>Seleções</h3>
@@ -288,25 +277,25 @@
                             </p>
 
                             <span class="vc-admin-card-action">
-                                Próxima etapa
+                                Gerenciar seleções →
                             </span>
 
-                        </div>
+                        </a>
 
                     </div>
-
 
                     <!-- PARTIDAS -->
                     <div class="col-md-6 col-xl-3">
 
-                        <div class="vc-admin-card">
+                        <a th:href="@{/partidas/listar}"
+                           class="vc-admin-card">
 
                             <span class="vc-admin-card-icon">
                                 ◷
                             </span>
 
-                            <span class="vc-admin-card-status pending">
-                                EM BREVE
+                            <span class="vc-admin-card-status">
+                                DISPONÍVEL
                             </span>
 
                             <h3>Partidas</h3>
@@ -317,17 +306,16 @@
                             </p>
 
                             <span class="vc-admin-card-action">
-                                Próxima etapa
+                                Gerenciar partidas →
                             </span>
 
-                        </div>
+                        </a>
 
                     </div>
 
                 </div>
 
             </section>
-
 
             <!-- Informação inferior -->
             <footer class="vc-admin-footer">
