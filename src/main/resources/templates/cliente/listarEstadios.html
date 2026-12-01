@@ -161,7 +161,28 @@
                     <article class="vc-client-stadium-card"
                              th:each="estadio : ${estadios}">
 
-                        <!-- ÍCONE -->
+                        <!-- FOTOGRAFIA DO ESTÁDIO -->
+                        <div class="vc-client-stadium-card-image"
+                             th:if="${estadio.imagemEstadio != null and !#strings.isEmpty(estadio.imagemEstadio)}">
+
+                            <img th:src="@{/uploads/estadios/{nomeArquivo}(nomeArquivo=${estadio.imagemEstadio})}"
+                                 th:alt="|Fotografia do estádio ${estadio.nomeEstadio}|"
+                                 loading="lazy">
+
+                        </div>
+
+                        <!-- ESPAÇO RESERVADO QUANDO NÃO EXISTIR IMAGEM -->
+                        <div class="vc-client-stadium-card-image vc-client-stadium-card-image-placeholder"
+                             th:unless="${estadio.imagemEstadio != null and !#strings.isEmpty(estadio.imagemEstadio)}">
+
+                            <span>◇</span>
+
+                            <small>Fotografia não cadastrada</small>
+
+                        </div>
+
+
+                        <!-- PARTE SUPERIOR -->
                         <div class="vc-client-stadium-card-top">
 
                             <span class="vc-client-stadium-icon">
@@ -192,7 +213,7 @@
 
                                 <small>Localização</small>
 
-                                <p th:text="|${estadio.cidadeEstadio}, ${estadio.paisEstadio}|">
+                                <p th:text="|${#strings.isEmpty(estadio.cidadeEstadio) ? 'Não informado' : estadio.cidadeEstadio}, ${#strings.isEmpty(estadio.paisEstadio) ? 'Não informado' : estadio.paisEstadio}|">
                                     Brasília, Brasil
                                 </p>
 
@@ -212,8 +233,8 @@
 
                                 <small>Capacidade de público</small>
 
-                                <p th:text="${estadio.capacidadeEstadio}">
-                                    70000
+                                <p th:text="${estadio.capacidadeEstadio != null ? #numbers.formatInteger(estadio.capacidadeEstadio, 1, 'POINT') + ' pessoas' : 'Não informada'}">
+                                    70.000 pessoas
                                 </p>
 
                             </div>

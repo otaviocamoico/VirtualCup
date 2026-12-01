@@ -1,0 +1,645 @@
+
+/* ========================================
+   CONSULTA DE PARTIDAS - VIRTUALCUP
+======================================== */
+
+
+/* ========================================
+   BOTÃO VOLTAR
+======================================== */
+
+.vc-client-match-back {
+    display: inline-flex;
+    align-items: center;
+
+    margin-bottom: 25px;
+
+    color: var(--vc-green);
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+
+    transition: 0.2s;
+}
+
+.vc-client-match-back:hover {
+    color: var(--vc-green-dark);
+}
+
+
+/* ========================================
+   APRESENTAÇÃO
+======================================== */
+
+.vc-client-match-welcome {
+    min-height: 235px;
+
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 38px 45px;
+    margin-bottom: 45px;
+
+    border-radius: 13px;
+
+    background: linear-gradient(
+        110deg,
+        #123B2B,
+        #087443
+    );
+
+    color: #FFFFFF;
+}
+
+.vc-client-match-welcome-content {
+    max-width: 690px;
+    position: relative;
+    z-index: 1;
+}
+
+.vc-client-match-tag {
+    color: var(--vc-yellow);
+
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.6px;
+}
+
+.vc-client-match-welcome h1 {
+    margin: 15px 0 12px;
+
+    color: #FFFFFF;
+
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.vc-client-match-welcome p {
+    max-width: 570px;
+    margin: 0;
+
+    color: rgba(255,255,255,0.8);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.vc-client-match-welcome-symbol {
+    color: rgba(245,206,54,0.17);
+
+    font-size: 145px;
+    font-weight: 900;
+}
+
+
+/* ========================================
+   SEÇÃO DE PARTIDAS
+======================================== */
+
+.vc-client-match-section {
+    margin-bottom: 45px;
+}
+
+.vc-client-match-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-bottom: 27px;
+}
+
+.vc-client-match-section-tag {
+    color: var(--vc-green);
+
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.vc-client-match-section-heading h2 {
+    margin: 8px 0;
+
+    color: var(--vc-green-dark);
+
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.vc-client-match-section-heading p {
+    margin: 0;
+
+    color: var(--vc-muted);
+
+    font-size: 13px;
+}
+
+
+/* ========================================
+   CONTADOR
+======================================== */
+
+.vc-client-match-total {
+    min-width: 165px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    padding: 17px 22px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #E5EBE5;
+    border-radius: 10px;
+
+    box-shadow: 0 4px 14px rgba(25,40,60,0.04);
+}
+
+.vc-client-match-total span {
+    color: var(--vc-green-dark);
+
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.vc-client-match-total small {
+    color: var(--vc-muted);
+
+    font-size: 11px;
+    text-align: center;
+}
+
+
+/* ========================================
+   GRID DE PARTIDAS
+======================================== */
+
+.vc-client-match-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+
+/* ========================================
+   CARD DE PARTIDA
+======================================== */
+
+.vc-client-match-card {
+    min-width: 0;
+    min-height: 300px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 23px 22px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid rgba(18,59,43,0.08);
+    border-top: 4px solid var(--vc-green);
+    border-radius: 9px;
+
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.vc-client-match-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 10px 25px rgba(18,59,43,0.07);
+}
+
+
+/* ========================================
+   CABEÇALHO DO CARD
+======================================== */
+
+.vc-client-match-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-bottom: 29px;
+}
+
+.vc-client-match-phase {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 10px;
+
+    border-radius: 4px;
+
+    background-color: #EAF2EB;
+    color: var(--vc-green-dark);
+
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+
+    overflow-wrap: anywhere;
+}
+
+.vc-client-match-datetime {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    color: var(--vc-muted);
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.vc-client-match-datetime > span:first-child {
+    color: var(--vc-green);
+
+    font-size: 15px;
+}
+
+.vc-client-match-time-separator {
+    color: #B6C0B8;
+}
+
+
+/* ========================================
+   CONFRONTO
+======================================== */
+
+.vc-client-match-confrontation {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 26px;
+}
+
+
+/* ========================================
+   SELEÇÕES
+======================================== */
+
+.vc-client-match-team {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+
+    text-align: center;
+}
+
+.vc-client-match-team h3 {
+    width: 100%;
+
+    margin: 0;
+
+    color: var(--vc-green-dark);
+
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   ESCUDOS
+======================================== */
+
+.vc-client-match-logo {
+    width: 76px;
+    height: 76px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px;
+
+    background-color: #F3F6F2;
+
+    border: 1px solid #E5EBE5;
+    border-radius: 9px;
+
+    overflow: hidden;
+}
+
+.vc-client-match-logo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+
+/* ========================================
+   ESPAÇO RESERVADO SEM ESCUDO
+======================================== */
+
+.vc-client-match-logo-placeholder {
+    background-color: #EAF2EB;
+}
+
+.vc-client-match-logo-placeholder span {
+    color: var(--vc-green);
+
+    font-size: 32px;
+    font-weight: bold;
+}
+
+
+/* ========================================
+   PLACAR
+======================================== */
+
+.vc-client-match-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+}
+
+.vc-client-match-score small {
+    color: var(--vc-muted);
+
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.vc-client-match-score > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    color: var(--vc-green-dark);
+
+    font-size: 28px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.vc-client-match-score-separator {
+    color: #A0ACA2;
+
+    font-size: 21px;
+    font-weight: 500;
+}
+
+
+/* ========================================
+   ESTÁDIO
+======================================== */
+
+.vc-client-match-stadium {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: auto;
+    padding-top: 17px;
+
+    border-top: 1px solid #EDF0ED;
+}
+
+.vc-client-match-stadium-icon {
+    min-width: 20px;
+
+    color: var(--vc-green);
+
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.vc-client-match-stadium small {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: var(--vc-muted);
+
+    font-size: 10px;
+}
+
+.vc-client-match-stadium p {
+    margin: 0;
+
+    color: #536158;
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   ESTADO VAZIO
+======================================== */
+
+.vc-client-match-empty {
+    grid-column: 1 / -1;
+
+    padding: 50px 25px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #E5EBE5;
+    border-radius: 10px;
+
+    text-align: center;
+}
+
+.vc-client-match-empty > span {
+    color: var(--vc-green);
+
+    font-size: 35px;
+}
+
+.vc-client-match-empty h3 {
+    margin: 15px 0 8px;
+
+    color: var(--vc-green-dark);
+
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.vc-client-match-empty p {
+    margin: 0;
+
+    color: var(--vc-muted);
+
+    font-size: 12px;
+}
+
+
+/* ========================================
+   INFORMAÇÃO INFERIOR
+======================================== */
+
+.vc-client-match-info-banner {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 24px 28px;
+    margin-bottom: 40px;
+
+    background-color: #EAF2EB;
+
+    border: 1px solid rgba(8,116,67,0.12);
+    border-radius: 9px;
+}
+
+.vc-client-match-info-banner-icon {
+    color: var(--vc-green);
+
+    font-size: 29px;
+}
+
+.vc-client-match-info-banner h3 {
+    margin-bottom: 7px;
+
+    color: var(--vc-green-dark);
+
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.vc-client-match-info-banner p {
+    margin: 0;
+
+    color: var(--vc-muted);
+
+    font-size: 12px;
+}
+
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .vc-client-match-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .vc-client-match-welcome {
+        padding: 30px;
+    }
+
+    .vc-client-match-welcome h1 {
+        font-size: 26px;
+    }
+
+    .vc-client-match-welcome-symbol {
+        font-size: 90px;
+    }
+
+    .vc-client-match-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vc-client-match-total {
+        width: 100%;
+    }
+
+}
+
+
+@media (max-width: 576px) {
+
+    .vc-client-match-welcome {
+        padding: 25px 22px;
+    }
+
+    .vc-client-match-welcome h1 {
+        font-size: 23px;
+    }
+
+    .vc-client-match-welcome-symbol {
+        display: none;
+    }
+
+    .vc-client-match-section-heading h2 {
+        font-size: 22px;
+    }
+
+    .vc-client-match-card {
+        padding: 19px 16px;
+    }
+
+    .vc-client-match-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vc-client-match-confrontation {
+        gap: 7px;
+    }
+
+    .vc-client-match-logo {
+        width: 62px;
+        height: 62px;
+    }
+
+    .vc-client-match-team h3 {
+        font-size: 12px;
+    }
+
+    .vc-client-match-score > div {
+        gap: 5px;
+        font-size: 23px;
+    }
+
+    .vc-client-match-score-separator {
+        font-size: 17px;
+    }
+
+    .vc-client-match-info-banner {
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+}

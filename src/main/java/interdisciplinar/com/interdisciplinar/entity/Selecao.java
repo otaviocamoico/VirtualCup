@@ -1,3 +1,4 @@
+
 package interdisciplinar.com.interdisciplinar.entity;
 
 import jakarta.persistence.Column;
@@ -16,14 +17,18 @@ import lombok.Setter;
 @AllArgsConstructor
 @Entity
 public class Selecao {
+
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Integer idSelecao;
 
     @Column(nullable = false, length = 40)
     private String nomeSelecao;
-    
+
     @Column(nullable = false, length = 254)
     private String paisSelecao;
+
+    @Column(length = 255)
+    private String logoSelecao;
 
 }

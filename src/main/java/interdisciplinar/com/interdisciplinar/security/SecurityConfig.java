@@ -17,7 +17,10 @@ public class SecurityConfig {
 
         http.authorizeHttpRequests(auth -> auth
 
-            // Páginas e recursos públicos
+            // =========================================
+            // PÁGINAS E RECURSOS PÚBLICOS
+            // =========================================
+
             .requestMatchers(
                 HttpMethod.GET,
                 "/",
@@ -30,56 +33,96 @@ public class SecurityConfig {
                 "/virtualcup"
             ).permitAll()
 
-            // Cadastro público de usuários
+            // =========================================
+            // CADASTRO PÚBLICO DE USUÁRIOS
+            // =========================================
+
             .requestMatchers(
                 HttpMethod.POST,
                 "/usuarios/salvar"
             ).permitAll()
 
-            // Gerenciamento de usuários: somente ADMIN
+            // =========================================
+            // GERENCIAMENTO DE USUÁRIOS
+            // SOMENTE ADMINISTRADOR
+            // =========================================
+
             .requestMatchers(
-                "/usuarios/listar",
-                "/usuarios/*/promover",
-                "/usuarios/*/rebaixar"
+                "/usuarios/**"
             ).hasRole("ADMIN")
 
-            // Gerenciamento de estádios: somente ADMIN
+            // =========================================
+            // GERENCIAMENTO DE ESTÁDIOS
+            // SOMENTE ADMINISTRADOR
+            // =========================================
+
             .requestMatchers(
                 "/estadios/**"
             ).hasRole("ADMIN")
 
-            // Gerenciamento de seleções: somente ADMIN
+            // =========================================
+            // GERENCIAMENTO DE SELEÇÕES
+            // SOMENTE ADMINISTRADOR
+            // =========================================
+
             .requestMatchers(
                 "/selecoes/**"
             ).hasRole("ADMIN")
 
-            // Gerenciamento de partidas: somente ADMIN
+            // =========================================
+            // GERENCIAMENTO DE PARTIDAS
+            // SOMENTE ADMINISTRADOR
+            // =========================================
+
             .requestMatchers(
                 "/partidas/**"
             ).hasRole("ADMIN")
 
-            // Demais áreas administrativas
+            // =========================================
+            // DEMAIS ÁREAS ADMINISTRATIVAS
+            // =========================================
+
             .requestMatchers(
                 "/admin/**",
                 "/virtualcup/admin/**"
             ).hasRole("ADMIN")
 
-            // Área do usuário comum
+            // =========================================
+            // ÁREA DO USUÁRIO COMUM
+            // =========================================
+
             .requestMatchers(
                 "/virtualcup/cliente/**"
             ).hasRole("USER")
 
-            // Funcionalidades que exigem autenticação
+            // =========================================
+            // ARQUIVOS DE IMAGEM
+            // ADMIN OU USUÁRIO AUTENTICADO
+            // =========================================
+
             .requestMatchers(
-                "/compras/**",
+                "/uploads/**"
+            ).authenticated()
+
+            // =========================================
+            // OUTRAS FUNCIONALIDADES AUTENTICADAS
+            // =========================================
+
+            .requestMatchers(
                 "/perfil/**"
             ).authenticated()
 
-            // Demais rotas exigem autenticação
+            // =========================================
+            // DEMAIS ROTAS
+            // =========================================
+
             .anyRequest().authenticated()
         )
 
-        // Configuração de login
+        // =========================================
+        // CONFIGURAÇÃO DE LOGIN
+        // =========================================
+
         .formLogin(form -> form
 
             .loginPage("/login")
@@ -112,7 +155,10 @@ public class SecurityConfig {
             .permitAll()
         )
 
-        // Configuração de logout
+        // =========================================
+        // CONFIGURAÇÃO DE LOGOUT
+        // =========================================
+
         .logout(logout -> logout
             .logoutSuccessUrl("/login?logout")
             .permitAll()
@@ -121,7 +167,10 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // Criptografia das senhas
+    // =========================================
+    // CRIPTOGRAFIA DAS SENHAS
+    // =========================================
+
     @Bean
     PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();

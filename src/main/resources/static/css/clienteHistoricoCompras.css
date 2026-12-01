@@ -1,0 +1,711 @@
+
+/* ========================================
+   HISTÓRICO DE COMPRAS - VIRTUALCUP
+======================================== */
+
+
+/* ========================================
+   BOTÃO VOLTAR
+======================================== */
+
+.vc-client-history-back {
+    display: inline-flex;
+    align-items: center;
+
+    margin-bottom: 25px;
+
+    color: var(--vc-green);
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+
+    transition: 0.2s;
+}
+
+.vc-client-history-back:hover {
+    color: var(--vc-green-dark);
+}
+
+
+/* ========================================
+   APRESENTAÇÃO
+======================================== */
+
+.vc-client-history-welcome {
+    min-height: 220px;
+
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 38px 45px;
+    margin-bottom: 45px;
+
+    border-radius: 13px;
+
+    background: linear-gradient(
+        110deg,
+        #123B2B,
+        #087443
+    );
+
+    color: #FFFFFF;
+}
+
+.vc-client-history-welcome-content {
+    max-width: 690px;
+    position: relative;
+    z-index: 1;
+}
+
+.vc-client-history-tag {
+    color: var(--vc-yellow);
+
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.6px;
+}
+
+.vc-client-history-welcome h1 {
+    margin: 15px 0 12px;
+
+    color: #FFFFFF;
+
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.vc-client-history-welcome p {
+    max-width: 570px;
+    margin: 0;
+
+    color: rgba(255,255,255,0.8);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.vc-client-history-welcome-symbol {
+    color: rgba(245,206,54,0.17);
+
+    font-size: 145px;
+    font-weight: 900;
+}
+
+
+/* ========================================
+   SEÇÃO DO HISTÓRICO
+======================================== */
+
+.vc-client-history-section {
+    margin-bottom: 45px;
+}
+
+.vc-client-history-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-bottom: 27px;
+}
+
+.vc-client-history-section-tag {
+    color: var(--vc-green);
+
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.vc-client-history-section-heading h2 {
+    margin: 8px 0;
+
+    color: var(--vc-green-dark);
+
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.vc-client-history-section-heading p {
+    margin: 0;
+
+    color: var(--vc-muted);
+
+    font-size: 13px;
+}
+
+
+/* ========================================
+   CONTADOR
+======================================== */
+
+.vc-client-history-total {
+    min-width: 165px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    padding: 17px 22px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #E5EBE5;
+    border-radius: 10px;
+
+    box-shadow: 0 4px 14px rgba(25,40,60,0.04);
+}
+
+.vc-client-history-total span {
+    color: var(--vc-green-dark);
+
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.vc-client-history-total small {
+    color: var(--vc-muted);
+
+    font-size: 11px;
+    text-align: center;
+}
+
+
+/* ========================================
+   LISTAGEM
+======================================== */
+
+.vc-client-history-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 25px;
+}
+
+
+/* ========================================
+   CARD DA COMPRA
+======================================== */
+
+.vc-client-history-card {
+    min-width: 0;
+
+    padding: 25px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid rgba(18,59,43,0.08);
+    border-top: 4px solid var(--vc-green);
+    border-radius: 10px;
+
+    transition: box-shadow 0.25s ease;
+}
+
+.vc-client-history-card:hover {
+    box-shadow: 0 10px 25px rgba(18,59,43,0.06);
+}
+
+
+/* ========================================
+   CABEÇALHO DA COMPRA
+======================================== */
+
+.vc-client-history-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding-bottom: 19px;
+
+    border-bottom: 1px solid #EDF0ED;
+}
+
+.vc-client-history-card-label {
+    color: var(--vc-green);
+
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1.3px;
+}
+
+.vc-client-history-card-header h3 {
+    margin: 5px 0;
+
+    color: var(--vc-green-dark);
+
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.vc-client-history-card-header small {
+    color: var(--vc-muted);
+
+    font-size: 11px;
+}
+
+.vc-client-history-status {
+    padding: 7px 11px;
+
+    background-color: #EAF2EB;
+
+    border-radius: 5px;
+
+    color: var(--vc-green-dark);
+
+    font-size: 10px;
+    font-weight: bold;
+}
+
+
+/* ========================================
+   PARTIDA DA COMPRA
+======================================== */
+
+.vc-client-history-match {
+    padding: 23px 0;
+
+    border-bottom: 1px solid #EDF0ED;
+}
+
+.vc-client-history-match-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+.vc-client-history-match-heading span {
+    color: var(--vc-muted);
+
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.vc-client-history-confrontation {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+.vc-client-history-team {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 10px;
+
+    text-align: center;
+}
+
+.vc-client-history-team strong {
+    color: var(--vc-green-dark);
+
+    font-size: 14px;
+    font-weight: 800;
+
+    overflow-wrap: anywhere;
+}
+
+.vc-client-history-logo {
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px;
+
+    background-color: #F3F6F2;
+
+    border: 1px solid #E5EBE5;
+    border-radius: 9px;
+
+    overflow: hidden;
+}
+
+.vc-client-history-logo img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.vc-client-history-logo-placeholder span {
+    color: var(--vc-green);
+    font-size: 30px;
+}
+
+.vc-client-history-vs {
+    color: var(--vc-muted);
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+/* ========================================
+   DATA E ESTÁDIO
+======================================== */
+
+.vc-client-history-match-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+
+    margin-top: 22px;
+}
+
+.vc-client-history-match-details small {
+    display: block;
+    margin-bottom: 5px;
+
+    color: var(--vc-muted);
+
+    font-size: 10px;
+}
+
+.vc-client-history-match-details p {
+    margin: 0;
+
+    color: #536158;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   INGRESSOS
+======================================== */
+
+.vc-client-history-tickets {
+    padding: 23px 0;
+
+    border-bottom: 1px solid #EDF0ED;
+}
+
+.vc-client-history-tickets-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 17px;
+}
+
+.vc-client-history-tickets-heading h4 {
+    margin: 0;
+
+    color: var(--vc-green-dark);
+
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.vc-client-history-tickets-heading span {
+    color: var(--vc-muted);
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   CARD INDIVIDUAL DO INGRESSO
+======================================== */
+
+.vc-client-history-ticket {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+
+    padding: 16px;
+
+    background-color: #F7F9F6;
+
+    border: 1px solid #E8EEE8;
+    border-radius: 8px;
+}
+
+.vc-client-history-ticket + .vc-client-history-ticket {
+    margin-top: 12px;
+}
+
+.vc-client-history-ticket-number {
+    min-width: 62px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+
+    padding: 11px 8px;
+
+    background-color: #EAF2EB;
+
+    border-radius: 6px;
+}
+
+.vc-client-history-ticket-number span {
+    color: var(--vc-green);
+
+    font-size: 8px;
+    font-weight: bold;
+    letter-spacing: 0.6px;
+}
+
+.vc-client-history-ticket-number strong {
+    color: var(--vc-green-dark);
+
+    font-size: 19px;
+    font-weight: 800;
+}
+
+
+/* ========================================
+   DADOS DO INGRESSO
+======================================== */
+
+.vc-client-history-ticket-data {
+    flex: 1;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 17px;
+}
+
+.vc-client-history-ticket-data small {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--vc-muted);
+
+    font-size: 9px;
+}
+
+.vc-client-history-ticket-data p {
+    margin: 0;
+
+    color: #536158;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   RODAPÉ DA COMPRA
+======================================== */
+
+.vc-client-history-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    padding-top: 20px;
+}
+
+.vc-client-history-card-footer small {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--vc-muted);
+
+    font-size: 10px;
+}
+
+.vc-client-history-card-footer > div > strong {
+    color: #536158;
+
+    font-size: 12px;
+}
+
+.vc-client-history-purchase-total {
+    text-align: right;
+}
+
+.vc-client-history-purchase-total strong {
+    color: var(--vc-green-dark) !important;
+
+    font-size: 20px !important;
+    font-weight: 800;
+}
+
+
+/* ========================================
+   ESTADO VAZIO
+======================================== */
+
+.vc-client-history-empty {
+    padding: 55px 25px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #E5EBE5;
+    border-radius: 10px;
+
+    text-align: center;
+}
+
+.vc-client-history-empty > span {
+    color: var(--vc-green);
+
+    font-size: 38px;
+}
+
+.vc-client-history-empty h3 {
+    margin: 15px 0 8px;
+
+    color: var(--vc-green-dark);
+
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.vc-client-history-empty p {
+    margin: 0 0 22px;
+
+    color: var(--vc-muted);
+
+    font-size: 12px;
+}
+
+.vc-client-history-empty-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 11px 17px;
+
+    background-color: #233D59;
+
+    border: 1px solid #233D59;
+    border-radius: 8px;
+
+    color: #FFFFFF;
+
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: 0.2s;
+}
+
+.vc-client-history-empty-button:hover {
+    background-color: #182D44;
+    color: #FFFFFF;
+}
+
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .vc-client-history-welcome {
+        padding: 30px;
+    }
+
+    .vc-client-history-welcome h1 {
+        font-size: 26px;
+    }
+
+    .vc-client-history-welcome-symbol {
+        font-size: 90px;
+    }
+
+    .vc-client-history-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vc-client-history-total {
+        width: 100%;
+    }
+
+    .vc-client-history-ticket {
+        flex-direction: column;
+    }
+
+    .vc-client-history-ticket-data {
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 576px) {
+
+    .vc-client-history-welcome {
+        padding: 25px 22px;
+    }
+
+    .vc-client-history-welcome h1 {
+        font-size: 23px;
+    }
+
+    .vc-client-history-welcome-symbol {
+        display: none;
+    }
+
+    .vc-client-history-section-heading h2 {
+        font-size: 22px;
+    }
+
+    .vc-client-history-card {
+        padding: 18px;
+    }
+
+    .vc-client-history-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vc-client-history-match-details {
+        grid-template-columns: 1fr;
+    }
+
+    .vc-client-history-ticket-data {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .vc-client-history-card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vc-client-history-purchase-total {
+        text-align: left;
+    }
+
+}
