@@ -31,4 +31,5 @@ public class Selecao {
     @Column(length = 255)
     private String logoSelecao;
 
+    private String bandeiraSelecao;
 }

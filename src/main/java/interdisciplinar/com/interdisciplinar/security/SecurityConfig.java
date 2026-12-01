@@ -56,6 +56,13 @@ public class SecurityConfig {
             // SOMENTE ADMINISTRADOR
             // =========================================
 
+            // Listagem de estádios para usuários
+.requestMatchers(
+    HttpMethod.GET,
+    "/estadios/cliente"
+).hasRole("USER")
+
+            // Gerenciamento de estádios: somente ADMIN
             .requestMatchers(
                 "/estadios/**"
             ).hasRole("ADMIN")
@@ -64,6 +71,12 @@ public class SecurityConfig {
             // GERENCIAMENTO DE SELEÇÕES
             // SOMENTE ADMINISTRADOR
             // =========================================
+            // Gerenciamento de seleções: somente ADMIN
+
+            .requestMatchers(
+    HttpMethod.GET,
+    "/selecoes/cliente"
+).hasAnyRole("USER", "ADMIN")
 
             .requestMatchers(
                 "/selecoes/**"
@@ -77,6 +90,11 @@ public class SecurityConfig {
             .requestMatchers(
                 "/partidas/**"
             ).hasRole("ADMIN")
+            // Gerenciamento de partidas: somente ADMIN
+            .requestMatchers(HttpMethod.GET, "/partidas/cliente")
+.hasAnyRole("USER", "ADMIN")
+
+.requestMatchers("/partidas/**").hasRole("ADMIN")
 
             // =========================================
             // DEMAIS ÁREAS ADMINISTRATIVAS

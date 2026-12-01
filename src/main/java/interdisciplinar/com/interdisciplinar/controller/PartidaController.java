@@ -325,4 +325,18 @@ public class PartidaController {
         );
     }
 
+    // =========================================
+// LISTAR PARTIDAS PARA CLIENTES
+// =========================================
+
+@GetMapping("/cliente")
+public String listarCliente(Model model) {
+
+    List<Partida> partidas = partidaService.findAll();
+
+    model.addAttribute("partidas", partidas);
+
+    return "cliente/listarPartidasCliente";
+}
+
 }

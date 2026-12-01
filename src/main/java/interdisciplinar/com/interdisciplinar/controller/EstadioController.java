@@ -4,6 +4,7 @@ package interdisciplinar.com.interdisciplinar.controller;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -210,6 +211,46 @@ public class EstadioController {
     }
 
     // =========================================
+    // SALVAR IMAGEM
+    // =========================================
+
+    private String salvarImagem(MultipartFile imagem) throws IOException {
+
+        if (imagem.getSize() > 5 * 1024 * 1024) {
+            throw new IllegalArgumentException(
+                "A imagem deve ter no máximo 5 MB."
+            );
+        }
+
+        String tipo = imagem.getContentType();
+        String extensao;
+
+        if ("image/jpeg".equals(tipo)) {
+            extensao = ".jpg";
+        } else if ("image/png".equals(tipo)) {
+            extensao = ".png";
+        } else if ("image/webp".equals(tipo)) {
+            extensao = ".webp";
+        } else {
+            throw new IllegalArgumentException(
+                "Formato de imagem inválido."
+            );
+        }
+
+        String nomeArquivo = UUID.randomUUID() + extensao;
+
+        Path pasta = Paths.get("uploads/estadios");
+
+        Files.createDirectories(pasta);
+
+        Path caminho = pasta.resolve(nomeArquivo);
+
+        Files.copy(imagem.getInputStream(), caminho);
+
+        return "/imagens/estadios/" + nomeArquivo;
+    }
+
+    // =========================================
     // EXCLUIR ESTÁDIO
     // =========================================
 
@@ -255,4 +296,19 @@ public class EstadioController {
         return "redirect:/estadios/listar";
     }
 
+    // =========================================
+// LISTAR ESTÁDIOS PARA OS CLIENTES
+// =========================================
+
+@GetMapping("/cliente")
+public String listarCliente(Model model) {
+
+    List<Estadio> estadios = estadioService.findAll();
+
+    model.addAttribute("estadios", estadios);
+
+    return "cliente/listarEstadiosCliente";
 }
+
+}
+
