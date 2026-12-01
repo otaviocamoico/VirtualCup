@@ -29,5 +29,7 @@ public class Selecao {
     private String paisSelecao;
 
     @Column(length = 255)
+    private String logoSelecao;
+
     private String bandeiraSelecao;
 }

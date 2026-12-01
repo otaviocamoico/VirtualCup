@@ -188,6 +188,9 @@
             </div>
 
             <form th:action="${modoEdicao} ? @{/estadios/{id}/atualizar(id=${estadio.idEstadio})} : @{/estadios/salvar}"
+                  th:object="${estadio}"
+                  method="post"
+                  enctype="multipart/form-data">
       th:object="${estadio}"
       method="post"
       enctype="multipart/form-data">
@@ -265,6 +268,40 @@
 
                 </div>
 
+                <!-- IMAGEM DO ESTÁDIO -->
+                <div class="mb-4">
+
+                    <label for="arquivoImagem" class="form-label">
+                        Fotografia do estádio
+                    </label>
+
+                    <input type="file"
+                           class="form-control"
+                           id="arquivoImagem"
+                           name="arquivoImagem"
+                           accept=".jpg,.jpeg,.png,.webp">
+
+                    <div class="form-text">
+                        Selecione uma imagem nos formatos JPG, JPEG, PNG ou WEBP.
+                    </div>
+
+                    <!-- Imagem atualmente cadastrada -->
+                    <div th:if="${modoEdicao and estadio.imagemEstadio != null and !#strings.isEmpty(estadio.imagemEstadio)}"
+                         class="form-text mt-2">
+
+                        <strong>Arquivo atual:</strong>
+
+                        <span th:text="${estadio.imagemEstadio}">
+                            imagem-estadio.jpg
+                        </span>
+
+                        <p class="mt-1 mb-0">
+                            Selecione outro arquivo somente se desejar substituir a imagem atual.
+                        </p>
+
+                    </div>
+
+                </div>
                 <!-- Imagem do estádio -->
 <div class="mb-4">
 

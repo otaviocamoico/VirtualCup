@@ -1,3 +1,4 @@
+
 package interdisciplinar.com.interdisciplinar.entity;
 
 import jakarta.persistence.Column;

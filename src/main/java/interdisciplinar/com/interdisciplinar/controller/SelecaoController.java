@@ -13,6 +13,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -21,15 +22,21 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import interdisciplinar.com.interdisciplinar.entity.Selecao;
 import interdisciplinar.com.interdisciplinar.service.SelecaoService;
+import interdisciplinar.com.interdisciplinar.service.SelecaoImagemService;
 
 @Controller
 @RequestMapping("/selecoes")
 public class SelecaoController {
 
     private final SelecaoService selecaoService;
+    private final SelecaoImagemService selecaoImagemService;
 
-    public SelecaoController(SelecaoService selecaoService) {
+    public SelecaoController(
+            SelecaoService selecaoService,
+            SelecaoImagemService selecaoImagemService) {
+
         this.selecaoService = selecaoService;
+        this.selecaoImagemService = selecaoImagemService;
     }
 
     // =========================================
@@ -68,7 +75,27 @@ public class SelecaoController {
             return "redirect:/selecoes/criar";
         }
 
-        return "redirect:/selecoes/listar";
+                selecao.setLogoSelecao(nomeLogo);
+            }
+
+            selecaoService.save(selecao);
+
+            redirectAttributes.addFlashAttribute(
+                "mensagem",
+                "Seleção cadastrada com sucesso!"
+            );
+
+            return "redirect:/selecoes/listar";
+
+        } catch (IOException | IllegalArgumentException e) {
+
+            redirectAttributes.addFlashAttribute(
+                "erro",
+                e.getMessage()
+            );
+
+            return "redirect:/selecoes/criar";
+        }
     }
 
     // =========================================
@@ -147,6 +174,15 @@ public class SelecaoController {
             return "redirect:/selecoes/listar";
         }
 
+        Selecao selecaoAtual = resultado.get();
+
+        // Atualiza os dados cadastrais
+        selecaoAtual.setNomeSelecao(selecao.getNomeSelecao());
+        selecaoAtual.setPaisSelecao(selecao.getPaisSelecao());
+
+        // Guarda o nome do escudo atualmente cadastrado
+        String logoAntigo = selecaoAtual.getLogoSelecao();
+        String novoLogo = null;
         try {
             // Recupera a seleção existente para preservar sua bandeira
             Selecao selecao = resultado.get();
@@ -180,7 +216,47 @@ public class SelecaoController {
             return "redirect:/selecoes/" + id + "/editar";
         }
 
-        return "redirect:/selecoes/listar";
+        try {
+
+            // Substitui o escudo somente se um novo arquivo foi selecionado
+            if (arquivoLogo != null && !arquivoLogo.isEmpty()) {
+
+                novoLogo = selecaoImagemService.salvar(arquivoLogo);
+
+                selecaoAtual.setLogoSelecao(novoLogo);
+            }
+
+            selecaoService.save(selecaoAtual);
+
+            // Remove o escudo anterior somente depois de salvar a atualização
+            if (novoLogo != null
+                    && logoAntigo != null
+                    && !logoAntigo.isBlank()) {
+
+                selecaoImagemService.excluir(logoAntigo);
+            }
+
+            redirectAttributes.addFlashAttribute(
+                "mensagem",
+                "Seleção atualizada com sucesso!"
+            );
+
+            return "redirect:/selecoes/listar";
+
+        } catch (IOException | IllegalArgumentException e) {
+
+            // Remove o novo arquivo caso ocorra uma falha no processamento
+            if (novoLogo != null) {
+                selecaoImagemService.excluir(novoLogo);
+            }
+
+            redirectAttributes.addFlashAttribute(
+                "erro",
+                e.getMessage()
+            );
+
+            return "redirect:/selecoes/" + id + "/editar";
+        }
     }
 
     // =========================================
@@ -192,6 +268,10 @@ public class SelecaoController {
             @PathVariable("id") Integer id,
             RedirectAttributes redirectAttributes) {
 
+        Optional<Selecao> resultado = selecaoService.findById(id);
+
+        if (resultado.isEmpty()) {
+
         if (!selecaoService.existsById(id)) {
             redirectAttributes.addFlashAttribute(
                 "erro",
@@ -202,7 +282,12 @@ public class SelecaoController {
         }
 
         try {
+
+            // Exclui primeiro o registro do banco
             selecaoService.deleteById(id);
+
+            // Depois remove o escudo correspondente
+            selecaoImagemService.excluir(resultado.get().getLogoSelecao());
 
             redirectAttributes.addFlashAttribute(
                 "mensagem",

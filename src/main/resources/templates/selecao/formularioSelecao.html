@@ -67,6 +67,7 @@
                     GERENCIAMENTO
                 </span>
 
+                <!-- Estádios -->
                 <a th:href="@{/estadios/listar}"
                    class="vc-admin-nav-link">
                     <span>◇</span>
@@ -80,7 +81,7 @@
                     Seleções
                 </a>
 
-                <!-- Partidas disponível -->
+                <!-- Partidas -->
                 <a th:href="@{/partidas/listar}"
                    class="vc-admin-nav-link">
                     <span>◷</span>
@@ -135,7 +136,7 @@
                         Cadastrar seleção
                     </h2>
 
-                    <p>
+                    <p th:text="${modoEdicao} ? 'Atualize os dados e o escudo da seleção.' : 'Preencha os dados para registrar uma seleção no sistema.'">
                         Preencha os dados para registrar uma seleção no sistema.
                     </p>
                 </div>
@@ -169,6 +170,7 @@
                     enctype="multipart/form-data"
                     class="vc-selecao-form">
 
+                    <!-- NOME DA SELEÇÃO -->
                     <!-- Nome -->
                     <div class="vc-selecao-form-group">
 
@@ -191,6 +193,7 @@
 
                     </div>
 
+                    <!-- PAÍS -->
                     <!-- País -->
                     <div class="vc-selecao-form-group">
 
@@ -213,6 +216,11 @@
 
                     </div>
 
+                    <!-- ESCUDO DA SELEÇÃO -->
+                    <div class="vc-selecao-form-group">
+
+                        <label for="arquivoLogo">
+                            Escudo da seleção
                     <!-- Bandeira -->
                     <div class="vc-selecao-form-group">
 
@@ -222,6 +230,48 @@
 
                         <input
                             type="file"
+                            id="arquivoLogo"
+                            name="arquivoLogo"
+                            class="form-control"
+                            accept=".jpg,.jpeg,.png,.webp">
+
+                        <small>
+                            Selecione um escudo nos formatos JPG, JPEG,
+                            PNG ou WEBP. Tamanho máximo de 5 MB.
+                        </small>
+
+                        <!-- ESCUDO ATUAL -->
+                        <div
+                            th:if="${modoEdicao and selecao.logoSelecao != null and !#strings.isEmpty(selecao.logoSelecao)}"
+                            class="mt-3">
+
+                            <label class="form-label">
+                                Escudo atualmente cadastrado
+                            </label>
+
+                            <div class="d-flex align-items-center gap-3">
+
+                                <img
+                                    th:src="@{/uploads/selecoes/{nomeArquivo}(nomeArquivo=${selecao.logoSelecao})}"
+                                    th:alt="|Escudo da seleção ${selecao.nomeSelecao}|"
+                                    width="100"
+                                    height="100"
+                                    style="object-fit: contain; background-color: #f3f6f2; border: 1px solid #e5ebe5; border-radius: 8px; padding: 8px;">
+
+                                <small>
+                                    <strong>Arquivo atual:</strong>
+
+                                    <span th:text="${selecao.logoSelecao}">
+                                        escudo.png
+                                    </span>
+
+                                    <br>
+
+                                    Selecione outro arquivo somente se
+                                    desejar substituir o escudo atual.
+                                </small>
+
+                            </div>
                             id="bandeira"
                             name="bandeira"
                             class="form-control"
@@ -248,6 +298,7 @@
 
                     </div>
 
+                    <!-- BOTÕES -->
                     <!-- Botões -->
                     <div class="vc-selecao-form-actions">
 
@@ -271,7 +322,7 @@
 
             </section>
 
-            <!-- Rodapé -->
+            <!-- RODAPÉ -->
             <footer class="vc-admin-footer">
 
                 <p>

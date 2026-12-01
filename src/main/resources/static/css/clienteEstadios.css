@@ -222,7 +222,74 @@
 }
 
 
-/* Parte superior */
+/* ========================================
+   FOTOGRAFIA DO ESTÁDIO
+======================================== */
+
+.vc-client-stadium-card-image {
+    width: calc(100% + 44px);
+    height: 170px;
+
+    margin: -23px -22px 18px;
+
+    overflow: hidden;
+
+    background-color: #EAF2EB;
+
+    border-bottom: 1px solid #EDF0ED;
+    border-radius: 5px 5px 0 0;
+}
+
+.vc-client-stadium-card-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.35s ease;
+}
+
+/* Efeito ao passar o mouse */
+.vc-client-stadium-card:hover .vc-client-stadium-card-image img {
+    transform: scale(1.04);
+}
+
+
+/* ========================================
+   ESPAÇO RESERVADO SEM IMAGEM
+======================================== */
+
+.vc-client-stadium-card-image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+}
+
+.vc-client-stadium-card-image-placeholder span {
+    color: var(--vc-green);
+
+    font-size: 38px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.vc-client-stadium-card-image-placeholder small {
+    color: var(--vc-muted);
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   PARTE SUPERIOR DO CARD
+======================================== */
 
 .vc-client-stadium-card-top {
     display: flex;
@@ -253,7 +320,9 @@
 }
 
 
-/* Nome */
+/* ========================================
+   NOME DO ESTÁDIO
+======================================== */
 
 .vc-client-stadium-card h3 {
     margin-bottom: 19px;
@@ -481,6 +550,10 @@
 
     .vc-client-stadium-card {
         min-height: 235px;
+    }
+
+    .vc-client-stadium-card-image {
+        height: 180px;
     }
 
     .vc-client-stadium-info-banner {

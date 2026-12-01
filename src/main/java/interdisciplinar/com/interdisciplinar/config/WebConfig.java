@@ -13,21 +13,41 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
 
-        String caminhoEstadios = Paths.get("uploads/estadios")
+        // =========================================
+        // IMAGENS DOS ESTÁDIOS
+        // =========================================
+
+        String diretorioEstadios = Paths.get("uploads", "estadios")
                 .toAbsolutePath()
+                .normalize()
                 .toUri()
                 .toString();
 
-        registry.addResourceHandler("/imagens/estadios/**")
-                .addResourceLocations(caminhoEstadios);
+        if (!diretorioEstadios.endsWith("/")) {
+            diretorioEstadios += "/";
+        }
+
+        registry.addResourceHandler("/uploads/estadios/**")
+                .addResourceLocations(diretorioEstadios);
 
 
-        String caminhoSelecoes = Paths.get("uploads/selecoes")
+        // =========================================
+        // ESCUDOS DAS SELEÇÕES
+        // =========================================
+
+        String diretorioSelecoes = Paths.get("uploads", "selecoes")
                 .toAbsolutePath()
+                .normalize()
                 .toUri()
                 .toString();
 
-        registry.addResourceHandler("/imagens/selecoes/**")
-                .addResourceLocations(caminhoSelecoes);
+        if (!diretorioSelecoes.endsWith("/")) {
+            diretorioSelecoes += "/";
+        }
+
+        registry.addResourceHandler("/uploads/selecoes/**")
+                .addResourceLocations(diretorioSelecoes);
+
     }
+
 }

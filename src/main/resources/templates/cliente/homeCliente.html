@@ -51,6 +51,11 @@
                     Explorar
                 </a>
 
+                <a th:href="@{/virtualcup/cliente/compras/historico}"
+                   class="vc-client-nav-link">
+                    Minhas compras
+                </a>
+
             </nav>
 
             <!-- Conta -->
@@ -154,6 +159,9 @@
             ▥
         </span>
 
+                            <span class="vc-client-card-status">
+                                DISPONÍVEL
+                            </span>
         <span class="vc-client-card-status">
             DISPONÍVEL
         </span>
@@ -167,6 +175,18 @@
         receberão as partidas da competição.
     </p>
 
+                        <a th:href="@{/virtualcup/cliente/estadios}"
+                           class="vc-client-card-footer"
+                           style="color: inherit; text-decoration: none;"
+                           aria-label="Consultar estádios">
+
+                            <span>Conheça as arenas</span>
+
+                            <span class="vc-client-card-arrow">→</span>
+
+                        </a>
+
+                    </article>
     <div class="vc-client-card-footer">
         <span>Conheça as arenas</span>
         <span class="vc-client-card-arrow">→</span>
@@ -180,6 +200,9 @@
                     <a th:href="@{/selecoes/cliente}"
    class="vc-client-card text-decoration-none">
 
+                            <span class="vc-client-card-status">
+                                DISPONÍVEL
+                            </span>
     <div class="vc-client-card-top">
         <span class="vc-client-card-icon">⚑</span>
         <span class="vc-client-card-status">DISPONÍVEL</span>
@@ -191,6 +214,21 @@
         Conheça as seleções participantes e suas respectivas bandeiras.
     </p>
 
+                        <p>
+                            Consulte informações sobre as seleções
+                            participantes e seus respectivos países.
+                        </p>
+
+                        <a th:href="@{/virtualcup/cliente/selecoes}"
+                           class="vc-client-card-footer"
+                           style="color: inherit; text-decoration: none;"
+                           aria-label="Consultar seleções">
+
+                            <span>Explore as seleções</span>
+
+                            <span class="vc-client-card-arrow">→</span>
+
+                        </a>
     <div class="vc-client-card-footer">
         <span>Conheça as seleções</span>
         <span class="vc-client-card-arrow">→</span>
@@ -213,6 +251,9 @@
                 DISPONÍVEL
             </span>
 
+                            <span class="vc-client-card-status">
+                                DISPONÍVEL
+                            </span>
         </div>
 
         <h3>Partidas</h3>
@@ -227,6 +268,16 @@
             <span class="vc-client-card-arrow">→</span>
         </div>
 
+                        <a th:href="@{/virtualcup/cliente/partidas}"
+                           class="vc-client-card-footer"
+                           style="color: inherit; text-decoration: none;"
+                           aria-label="Consultar partidas">
+
+                            <span>Veja os confrontos</span>
+
+                            <span class="vc-client-card-arrow">→</span>
+
+                        </a>
     </article>
 
 </a>
@@ -254,10 +305,18 @@
                             acompanhar os jogos da competição.
                         </p>
 
+                        <a th:href="@{/virtualcup/cliente/compras/partidas}"
+                           class="vc-client-card-footer"
+                           style="color: inherit; text-decoration: none;"
+                           aria-label="Comprar ingressos">
+
+                            <span>Explore os ingressos</span>
+
                         <div class="vc-client-card-footer">
                             <a href="https://auth.fifa.com/as/authorize?response_type=code&response_mode=form_post&client_id=51dcafd9-c39a-43d9-8e91-fafac25c436f&scope=openid&lang=pt&redirect_uri=https%3A%2F%2Fwww.fifa.com&campaign=Fifacom-Web-ROIFWWC27TKT"><span>Explore os ingressos</span></a>
                             <span class="vc-client-card-arrow">→</span>
-                        </div>
+
+                        </a>
 
                     </article>
 

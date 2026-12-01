@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Preencher Ingressos | VirtualCup</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- CSS global -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <!-- CSS da área do cliente -->
+    <link rel="stylesheet" th:href="@{/css/cliente.css}">
+    <link rel="stylesheet" th:href="@{/css/clienteCompras.css}">
+    <link rel="stylesheet" th:href="@{/css/clienteFormularioCompra.css}">
+</head>
+
+<body class="vc-client-page">
+
+    <!-- CABEÇALHO -->
+    <header class="vc-client-header">
+
+        <div class="vc-client-header-container">
+
+            <!-- Marca -->
+            <a th:href="@{/virtualcup/cliente/home}"
+               class="vc-client-brand">
+
+                <span class="vc-client-symbol">
+                    VC
+                </span>
+
+                <span class="vc-client-brand-name">
+                    VirtualCup
+                    <small>BRASIL 2027</small>
+                </span>
+
+            </a>
+
+            <!-- Navegação -->
+            <nav class="vc-client-nav">
+
+                <a th:href="@{/virtualcup/cliente/home}"
+                   class="vc-client-nav-link">
+                    Painel principal
+                </a>
+
+                <a th:href="@{/virtualcup/cliente/compras/historico}"
+                   class="vc-client-nav-link">
+                    Minhas compras
+                </a>
+
+            </nav>
+
+            <!-- Conta -->
+            <div class="vc-client-account">
+
+                <span class="vc-client-account-label">
+                    ÁREA DO USUÁRIO
+                </span>
+
+                <form th:action="@{/logout}" method="post">
+
+                    <button type="submit" class="vc-client-logout">
+                        Sair
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="vc-client-main">
+
+        <div class="container">
+
+            <!-- BOTÃO VOLTAR -->
+            <a th:href="@{/virtualcup/cliente/compras/partidas}"
+               class="vc-client-purchase-back">
+                ← Voltar às partidas
+            </a>
+
+
+            <!-- APRESENTAÇÃO -->
+            <section class="vc-client-purchase-welcome">
+
+                <div class="vc-client-purchase-welcome-content">
+
+                    <span class="vc-client-purchase-tag">
+                        VIRTUALCUP / INGRESSOS
+                    </span>
+
+                    <h1>
+                        Prepare seus ingressos!
+                    </h1>
+
+                    <p>
+                        Informe os dados de cada ingresso e escolha
+                        a categoria desejada para acompanhar o confronto.
+                    </p>
+
+                </div>
+
+                <div class="vc-client-purchase-welcome-symbol">
+                    ▤
+                </div>
+
+            </section>
+
+
+            <!-- MENSAGEM DE ERRO -->
+            <div class="alert alert-danger"
+                 role="alert"
+                 th:if="${erro != null}"
+                 th:text="${erro}">
+                Erro ao processar a compra.
+            </div>
+
+
+            <!-- PARTIDA SELECIONADA -->
+            <section class="vc-client-ticket-match">
+
+                <div class="vc-client-ticket-section-heading">
+
+                    <div>
+
+                        <span class="vc-client-ticket-section-tag">
+                            PARTIDA SELECIONADA
+                        </span>
+
+                        <h2>Detalhes do confronto</h2>
+
+                    </div>
+
+                    <span class="vc-client-ticket-phase"
+                          th:text="${partida.fasePartida}">
+                        Fase de grupos
+                    </span>
+
+                </div>
+
+
+                <!-- CONFRONTO -->
+                <div class="vc-client-ticket-confrontation">
+
+                    <!-- SELEÇÃO A -->
+                    <div class="vc-client-ticket-team">
+
+                        <div class="vc-client-ticket-logo"
+                             th:if="${partida.selecaoA.logoSelecao != null and !#strings.isEmpty(partida.selecaoA.logoSelecao)}">
+
+                            <img
+                                th:src="@{/uploads/selecoes/{nomeArquivo}(nomeArquivo=${partida.selecaoA.logoSelecao})}"
+                                th:alt="|Escudo de ${partida.selecaoA.nomeSelecao}|">
+
+                        </div>
+
+                        <div class="vc-client-ticket-logo vc-client-ticket-logo-placeholder"
+                             th:unless="${partida.selecaoA.logoSelecao != null and !#strings.isEmpty(partida.selecaoA.logoSelecao)}">
+
+                            <span>⚑</span>
+
+                        </div>
+
+                        <h3 th:text="${partida.selecaoA.nomeSelecao}">
+                            Seleção A
+                        </h3>
+
+                    </div>
+
+
+                    <!-- VS -->
+                    <div class="vc-client-ticket-vs">
+                        VS
+                    </div>
+
+
+                    <!-- SELEÇÃO B -->
+                    <div class="vc-client-ticket-team">
+
+                        <div class="vc-client-ticket-logo"
+                             th:if="${partida.selecaoB.logoSelecao != null and !#strings.isEmpty(partida.selecaoB.logoSelecao)}">
+
+                            <img
+                                th:src="@{/uploads/selecoes/{nomeArquivo}(nomeArquivo=${partida.selecaoB.logoSelecao})}"
+                                th:alt="|Escudo de ${partida.selecaoB.nomeSelecao}|">
+
+                        </div>
+
+                        <div class="vc-client-ticket-logo vc-client-ticket-logo-placeholder"
+                             th:unless="${partida.selecaoB.logoSelecao != null and !#strings.isEmpty(partida.selecaoB.logoSelecao)}">
+
+                            <span>⚑</span>
+
+                        </div>
+
+                        <h3 th:text="${partida.selecaoB.nomeSelecao}">
+                            Seleção B
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INFORMAÇÕES DA PARTIDA -->
+                <div class="vc-client-ticket-match-details">
+
+                    <div>
+
+                        <small>Data e horário</small>
+
+                        <p th:text="${#temporals.format(partida.dhPartida, 'dd/MM/yyyy HH:mm')}">
+                            27/07/2027 16:00
+                        </p>
+
+                    </div>
+
+                    <div>
+
+                        <small>Estádio</small>
+
+                        <p th:text="${partida.estadio.nomeEstadio}">
+                            Estádio Nacional
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FORMULÁRIO DOS INGRESSOS -->
+            <section class="vc-client-ticket-form-section">
+
+                <div class="vc-client-ticket-section-heading">
+
+                    <div>
+
+                        <span class="vc-client-ticket-section-tag">
+                            DADOS DOS INGRESSOS
+                        </span>
+
+                        <h2>Preencha as informações</h2>
+
+                        <p>
+                            Cada ingresso deve possuir seus próprios dados.
+                        </p>
+
+                    </div>
+
+                    <div class="vc-client-ticket-quantity">
+
+                        <strong th:text="${#lists.size(compraForm.ingressos)}">
+                            1
+                        </strong>
+
+                        <small>Ingressos selecionados</small>
+
+                    </div>
+
+                </div>
+
+
+                <form th:action="@{/virtualcup/cliente/compras/confirmar}"
+                      th:object="${compraForm}"
+                      method="post">
+
+                    <!-- IDENTIFICADOR DA PARTIDA -->
+                    <input type="hidden"
+                           th:field="*{idPartida}">
+
+
+                    <!-- CARD DE CADA INGRESSO -->
+                    <div class="vc-client-ticket-list">
+
+                        <article class="vc-client-ticket-card"
+                                 th:each="ingresso, iterStat : ${compraForm.ingressos}">
+
+                            <div class="vc-client-ticket-card-header">
+
+                                <div>
+
+                                    <span class="vc-client-ticket-card-number">
+                                        INGRESSO
+                                    </span>
+
+                                    <h3 th:text="|Ingresso ${iterStat.count}|">
+                                        Ingresso 1
+                                    </h3>
+
+                                </div>
+
+                                <span class="vc-client-ticket-card-icon">
+                                    ▤
+                                </span>
+
+                            </div>
+
+
+                            <!-- SETOR -->
+                            <div class="vc-client-ticket-field">
+
+                                <label th:for="|setor-${iterStat.index}|">
+                                    Setor do estádio *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    th:id="|setor-${iterStat.index}|"
+                                    th:field="*{ingressos[__${iterStat.index}__].setorIngresso}"
+                                    maxlength="30"
+                                    placeholder="Ex.: Leste, Oeste, Norte..."
+                                    required>
+
+                                <small>
+                                    Informe o setor desejado.
+                                </small>
+
+                            </div>
+
+
+                            <!-- ASSENTO -->
+                            <div class="vc-client-ticket-field">
+
+                                <label th:for="|assento-${iterStat.index}|">
+                                    Assento *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    th:id="|assento-${iterStat.index}|"
+                                    th:field="*{ingressos[__${iterStat.index}__].assentoIngresso}"
+                                    maxlength="20"
+                                    placeholder="Ex.: A-12"
+                                    required>
+
+                                <small>
+                                    Informe a identificação do assento.
+                                </small>
+
+                            </div>
+
+
+                            <!-- CATEGORIA -->
+                            <div class="vc-client-ticket-field">
+
+                                <label th:for="|categoria-${iterStat.index}|">
+                                    Categoria do ingresso *
+                                </label>
+
+                                <select
+                                    class="form-select"
+                                    th:id="|categoria-${iterStat.index}|"
+                                    th:field="*{ingressos[__${iterStat.index}__].categoriaIngresso}"
+                                    required>
+
+                                    <option value="" disabled>
+                                        Selecione uma categoria
+                                    </option>
+
+                                    <option value="Inteira">
+                                        Inteira — R$ 120,00
+                                    </option>
+
+                                    <option value="Meia-entrada">
+                                        Meia-entrada — R$ 60,00
+                                    </option>
+
+                                    <option value="VIP">
+                                        VIP — R$ 300,00
+                                    </option>
+
+                                </select>
+
+                                <small>
+                                    O preço será calculado automaticamente
+                                    pelo sistema.
+                                </small>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- TABELA DE PREÇOS -->
+                    <section class="vc-client-ticket-prices">
+
+                        <div class="vc-client-ticket-prices-heading">
+
+                            <span>
+                                TABELA DE PREÇOS
+                            </span>
+
+                            <h3>Valores por categoria</h3>
+
+                        </div>
+
+                        <div class="vc-client-ticket-price-row">
+
+                            <span>Inteira</span>
+
+                            <strong>R$ 120,00</strong>
+
+                        </div>
+
+                        <div class="vc-client-ticket-price-row">
+
+                            <span>Meia-entrada</span>
+
+                            <strong>R$ 60,00</strong>
+
+                        </div>
+
+                        <div class="vc-client-ticket-price-row">
+
+                            <span>VIP</span>
+
+                            <strong>R$ 300,00</strong>
+
+                        </div>
+
+                        <p class="vc-client-ticket-price-observation">
+                            O valor total da compra será calculado
+                            automaticamente pelo sistema com base
+                            nas categorias selecionadas.
+                        </p>
+
+                    </section>
+
+
+                    <!-- AVISO -->
+                    <div class="vc-client-ticket-warning">
+
+                        <span>ⓘ</span>
+
+                        <p>
+                            Esta é uma simulação de compra.
+                            Nenhum pagamento ou transação financeira real será realizado.
+                        </p>
+
+                    </div>
+
+
+                    <!-- BOTÕES -->
+                    <div class="vc-client-ticket-actions">
+
+                        <a th:href="@{/virtualcup/cliente/compras/partidas}"
+                           class="vc-client-ticket-cancel">
+                            Cancelar
+                        </a>
+
+                        <button type="submit"
+                                class="vc-client-ticket-confirm">
+
+                            Confirmar compra simulada
+
+                            <span>→</span>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- RODAPÉ -->
+            <footer class="vc-client-footer">
+
+                <p>
+                    VirtualCup — Copa do Mundo Feminina de 2027.
+                </p>
+
+                <a th:href="@{/virtualcup/cliente/home}">
+                    Voltar ao painel principal
+                </a>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

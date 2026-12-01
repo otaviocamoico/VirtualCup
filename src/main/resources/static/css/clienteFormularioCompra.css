@@ -1,0 +1,599 @@
+
+/* ========================================
+   FORMULÁRIO DE COMPRA - VIRTUALCUP
+======================================== */
+
+
+/* ========================================
+   TÍTULOS DAS SEÇÕES
+======================================== */
+
+.vc-client-ticket-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 18px;
+
+    margin-bottom: 22px;
+}
+
+.vc-client-ticket-section-tag {
+    color: var(--vc-green);
+
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.vc-client-ticket-section-heading h2 {
+    margin: 8px 0;
+
+    color: var(--vc-green-dark);
+
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.vc-client-ticket-section-heading p {
+    margin: 0;
+
+    color: var(--vc-muted);
+
+    font-size: 13px;
+}
+
+
+/* ========================================
+   PARTIDA SELECIONADA
+======================================== */
+
+.vc-client-ticket-match {
+    padding: 25px;
+
+    margin-bottom: 42px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid rgba(18,59,43,0.08);
+    border-top: 4px solid var(--vc-green);
+    border-radius: 10px;
+}
+
+.vc-client-ticket-phase {
+    padding: 7px 11px;
+
+    background-color: #EAF2EB;
+
+    border-radius: 5px;
+
+    color: var(--vc-green-dark);
+
+    font-size: 10px;
+    font-weight: bold;
+}
+
+
+/* ========================================
+   CONFRONTO
+======================================== */
+
+.vc-client-ticket-confrontation {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+
+    align-items: center;
+    gap: 15px;
+
+    max-width: 580px;
+
+    margin: 25px auto;
+}
+
+.vc-client-ticket-team {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+
+    text-align: center;
+}
+
+.vc-client-ticket-team h3 {
+    margin: 0;
+
+    color: var(--vc-green-dark);
+
+    font-size: 16px;
+    font-weight: 800;
+
+    overflow-wrap: anywhere;
+}
+
+.vc-client-ticket-logo {
+    width: 88px;
+    height: 88px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 9px;
+
+    background-color: #F3F6F2;
+
+    border: 1px solid #E5EBE5;
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+.vc-client-ticket-logo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.vc-client-ticket-logo-placeholder span {
+    color: var(--vc-green);
+    font-size: 34px;
+}
+
+.vc-client-ticket-vs {
+    color: var(--vc-muted);
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+
+/* ========================================
+   DADOS DA PARTIDA
+======================================== */
+
+.vc-client-ticket-match-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+
+    padding-top: 19px;
+
+    border-top: 1px solid #EDF0ED;
+}
+
+.vc-client-ticket-match-details small {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--vc-muted);
+    font-size: 10px;
+}
+
+.vc-client-ticket-match-details p {
+    margin: 0;
+
+    color: #536158;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   QUANTIDADE DE INGRESSOS
+======================================== */
+
+.vc-client-ticket-quantity {
+    min-width: 145px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 3px;
+
+    padding: 12px 18px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #E5EBE5;
+    border-radius: 9px;
+}
+
+.vc-client-ticket-quantity strong {
+    color: var(--vc-green-dark);
+
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.vc-client-ticket-quantity small {
+    color: var(--vc-muted);
+
+    font-size: 10px;
+}
+
+
+/* ========================================
+   LISTA DE INGRESSOS
+======================================== */
+
+.vc-client-ticket-form-section {
+    margin-bottom: 45px;
+}
+
+.vc-client-ticket-list {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+
+/* ========================================
+   CARD INDIVIDUAL
+======================================== */
+
+.vc-client-ticket-card {
+    min-width: 0;
+
+    padding: 24px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid rgba(18,59,43,0.08);
+    border-top: 4px solid var(--vc-green);
+    border-radius: 10px;
+}
+
+.vc-client-ticket-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 24px;
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid #EDF0ED;
+}
+
+.vc-client-ticket-card-number {
+    color: var(--vc-green);
+
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1.4px;
+}
+
+.vc-client-ticket-card-header h3 {
+    margin: 5px 0 0;
+
+    color: var(--vc-green-dark);
+
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.vc-client-ticket-card-icon {
+    color: var(--vc-green);
+
+    font-size: 29px;
+}
+
+
+/* ========================================
+   CAMPOS DO FORMULÁRIO
+======================================== */
+
+.vc-client-ticket-field {
+    margin-bottom: 21px;
+}
+
+.vc-client-ticket-field:last-child {
+    margin-bottom: 0;
+}
+
+.vc-client-ticket-field label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--vc-green-dark);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.vc-client-ticket-field .form-control,
+.vc-client-ticket-field .form-select {
+    min-height: 43px;
+
+    border: 1px solid #DCE5DD;
+    border-radius: 7px;
+
+    color: #536158;
+
+    font-size: 12px;
+}
+
+.vc-client-ticket-field .form-control:focus,
+.vc-client-ticket-field .form-select:focus {
+    border-color: var(--vc-green);
+
+    box-shadow: 0 0 0 0.15rem rgba(8,116,67,0.12);
+}
+
+.vc-client-ticket-field small {
+    display: block;
+
+    margin-top: 7px;
+
+    color: var(--vc-muted);
+
+    font-size: 10px;
+}
+
+
+/* ========================================
+   TABELA DE PREÇOS
+======================================== */
+
+.vc-client-ticket-prices {
+    max-width: 600px;
+
+    padding: 24px;
+    margin: 30px 0;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #E5EBE5;
+    border-radius: 10px;
+}
+
+.vc-client-ticket-prices-heading {
+    margin-bottom: 17px;
+}
+
+.vc-client-ticket-prices-heading > span {
+    color: var(--vc-green);
+
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1.3px;
+}
+
+.vc-client-ticket-prices-heading h3 {
+    margin: 6px 0 0;
+
+    color: var(--vc-green-dark);
+
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.vc-client-ticket-price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid #EDF0ED;
+
+    color: #536158;
+
+    font-size: 12px;
+}
+
+.vc-client-ticket-price-row strong {
+    color: var(--vc-green-dark);
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.vc-client-ticket-price-observation {
+    margin: 15px 0 0;
+
+    color: var(--vc-muted);
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   AVISO DE SIMULAÇÃO
+======================================== */
+
+.vc-client-ticket-warning {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 17px 20px;
+    margin-bottom: 25px;
+
+    background-color: #EAF2EB;
+
+    border: 1px solid rgba(8,116,67,0.12);
+    border-radius: 9px;
+}
+
+.vc-client-ticket-warning > span {
+    color: var(--vc-green);
+
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.vc-client-ticket-warning p {
+    margin: 0;
+
+    color: var(--vc-green-dark);
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   BOTÕES
+======================================== */
+
+.vc-client-ticket-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.vc-client-ticket-cancel {
+    min-height: 43px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 19px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #DCE5DD;
+    border-radius: 8px;
+
+    color: #536158;
+
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: 0.2s;
+}
+
+.vc-client-ticket-cancel:hover {
+    background-color: #F3F6F2;
+    color: var(--vc-green-dark);
+}
+
+.vc-client-ticket-confirm {
+    min-height: 43px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 10px 19px;
+
+    background-color: #233D59;
+
+    border: 1px solid #233D59;
+    border-radius: 8px;
+
+    color: #FFFFFF;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.vc-client-ticket-confirm:hover {
+    background-color: #182D44;
+    border-color: #182D44;
+}
+
+.vc-client-ticket-confirm span {
+    font-size: 17px;
+}
+
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .vc-client-ticket-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vc-client-ticket-quantity {
+        width: 100%;
+    }
+
+    .vc-client-ticket-list {
+        grid-template-columns: 1fr;
+    }
+
+    .vc-client-ticket-match {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .vc-client-ticket-section-heading h2 {
+        font-size: 21px;
+    }
+
+    .vc-client-ticket-confrontation {
+        gap: 8px;
+    }
+
+    .vc-client-ticket-logo {
+        width: 70px;
+        height: 70px;
+    }
+
+    .vc-client-ticket-team h3 {
+        font-size: 13px;
+    }
+
+    .vc-client-ticket-match-details {
+        grid-template-columns: 1fr;
+    }
+
+    .vc-client-ticket-card {
+        padding: 19px;
+    }
+
+    .vc-client-ticket-prices {
+        padding: 20px;
+    }
+
+    .vc-client-ticket-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .vc-client-ticket-cancel,
+    .vc-client-ticket-confirm {
+        width: 100%;
+    }
+
+}

@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Histórico de Compras | VirtualCup</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- CSS global -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <!-- CSS da área do cliente -->
+    <link rel="stylesheet" th:href="@{/css/cliente.css}">
+    <link rel="stylesheet" th:href="@{/css/clienteCompras.css}">
+    <link rel="stylesheet" th:href="@{/css/clienteHistoricoCompras.css}">
+</head>
+
+<body class="vc-client-page">
+
+    <!-- CABEÇALHO -->
+    <header class="vc-client-header">
+
+        <div class="vc-client-header-container">
+
+            <!-- Marca -->
+            <a th:href="@{/virtualcup/cliente/home}"
+               class="vc-client-brand">
+
+                <span class="vc-client-symbol">
+                    VC
+                </span>
+
+                <span class="vc-client-brand-name">
+                    VirtualCup
+                    <small>BRASIL 2027</small>
+                </span>
+
+            </a>
+
+            <!-- Navegação -->
+            <nav class="vc-client-nav">
+
+                <a th:href="@{/virtualcup/cliente/home}"
+                   class="vc-client-nav-link">
+                    Painel principal
+                </a>
+
+                <a th:href="@{/virtualcup/cliente/compras/partidas}"
+                   class="vc-client-nav-link">
+                    Comprar ingressos
+                </a>
+
+            </nav>
+
+            <!-- Conta -->
+            <div class="vc-client-account">
+
+                <span class="vc-client-account-label">
+                    ÁREA DO USUÁRIO
+                </span>
+
+                <form th:action="@{/logout}" method="post">
+
+                    <button type="submit" class="vc-client-logout">
+                        Sair
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="vc-client-main">
+
+        <div class="container">
+
+            <!-- BOTÃO VOLTAR -->
+            <a th:href="@{/virtualcup/cliente/home}"
+               class="vc-client-history-back">
+                ← Voltar ao painel
+            </a>
+
+
+            <!-- APRESENTAÇÃO -->
+            <section class="vc-client-history-welcome">
+
+                <div class="vc-client-history-welcome-content">
+
+                    <span class="vc-client-history-tag">
+                        VIRTUALCUP / MINHAS COMPRAS
+                    </span>
+
+                    <h1>
+                        Seu histórico de compras
+                    </h1>
+
+                    <p>
+                        Consulte suas compras simuladas, confira os
+                        ingressos emitidos e revise os detalhes de
+                        cada confronto selecionado.
+                    </p>
+
+                </div>
+
+                <div class="vc-client-history-welcome-symbol">
+                    ▤
+                </div>
+
+            </section>
+
+
+            <!-- MENSAGENS -->
+            <div class="alert alert-success"
+                 role="alert"
+                 th:if="${mensagem != null}"
+                 th:text="${mensagem}">
+                Compra realizada com sucesso!
+            </div>
+
+            <div class="alert alert-danger"
+                 role="alert"
+                 th:if="${erro != null}"
+                 th:text="${erro}">
+                Erro ao consultar compras.
+            </div>
+
+
+            <!-- CABEÇALHO DO HISTÓRICO -->
+            <section class="vc-client-history-section">
+
+                <div class="vc-client-history-section-heading">
+
+                    <div>
+
+                        <span class="vc-client-history-section-tag">
+                            REGISTROS DA CONTA
+                        </span>
+
+                        <h2>Compras realizadas</h2>
+
+                        <p>
+                            Confira os detalhes das suas aquisições
+                            simuladas na plataforma.
+                        </p>
+
+                    </div>
+
+                    <!-- CONTADOR -->
+                    <div class="vc-client-history-total">
+
+                        <span th:text="${#lists.size(compras)}">
+                            0
+                        </span>
+
+                        <small>Compras registradas</small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LISTAGEM DE COMPRAS -->
+                <div class="vc-client-history-list">
+
+                    <article class="vc-client-history-card"
+                             th:each="compra : ${compras}"
+                             th:with="ingressos=${ingressosPorCompra[compra.idCompra]}">
+
+                        <!-- CABEÇALHO DA COMPRA -->
+                        <div class="vc-client-history-card-header">
+
+                            <div>
+
+                                <span class="vc-client-history-card-label">
+                                    COMPRA
+                                </span>
+
+                                <h3 th:text="|Compra #${compra.idCompra}|">
+                                    Compra #1
+                                </h3>
+
+                                <small th:text="${#temporals.format(compra.dhCompra, 'dd/MM/yyyy HH:mm')}">
+                                    01/06/2027 15:30
+                                </small>
+
+                            </div>
+
+                            <span class="vc-client-history-status"
+                                  th:text="${compra.statusCompra}">
+                                CONFIRMADA
+                            </span>
+
+                        </div>
+
+
+                        <!-- DETALHES DA PARTIDA -->
+                        <div class="vc-client-history-match"
+                             th:if="${!#lists.isEmpty(ingressos)}"
+                             th:with="partida=${ingressos[0].partida}">
+
+                            <div class="vc-client-history-match-heading">
+
+                                <span>
+                                    PARTIDA ASSOCIADA
+                                </span>
+
+                                <span th:text="${partida.fasePartida}">
+                                    Final
+                                </span>
+
+                            </div>
+
+                            <div class="vc-client-history-confrontation">
+
+                                <!-- SELEÇÃO A -->
+                                <div class="vc-client-history-team">
+
+                                    <div class="vc-client-history-logo"
+                                         th:if="${partida.selecaoA.logoSelecao != null and !#strings.isEmpty(partida.selecaoA.logoSelecao)}">
+
+                                        <img
+                                            th:src="@{/uploads/selecoes/{nomeArquivo}(nomeArquivo=${partida.selecaoA.logoSelecao})}"
+                                            th:alt="|Escudo de ${partida.selecaoA.nomeSelecao}|">
+
+                                    </div>
+
+                                    <div class="vc-client-history-logo vc-client-history-logo-placeholder"
+                                         th:unless="${partida.selecaoA.logoSelecao != null and !#strings.isEmpty(partida.selecaoA.logoSelecao)}">
+
+                                        <span>⚑</span>
+
+                                    </div>
+
+                                    <strong th:text="${partida.selecaoA.nomeSelecao}">
+                                        Seleção A
+                                    </strong>
+
+                                </div>
+
+
+                                <!-- VS -->
+                                <div class="vc-client-history-vs">
+                                    VS
+                                </div>
+
+
+                                <!-- SELEÇÃO B -->
+                                <div class="vc-client-history-team">
+
+                                    <div class="vc-client-history-logo"
+                                         th:if="${partida.selecaoB.logoSelecao != null and !#strings.isEmpty(partida.selecaoB.logoSelecao)}">
+
+                                        <img
+                                            th:src="@{/uploads/selecoes/{nomeArquivo}(nomeArquivo=${partida.selecaoB.logoSelecao})}"
+                                            th:alt="|Escudo de ${partida.selecaoB.nomeSelecao}|">
+
+                                    </div>
+
+                                    <div class="vc-client-history-logo vc-client-history-logo-placeholder"
+                                         th:unless="${partida.selecaoB.logoSelecao != null and !#strings.isEmpty(partida.selecaoB.logoSelecao)}">
+
+                                        <span>⚑</span>
+
+                                    </div>
+
+                                    <strong th:text="${partida.selecaoB.nomeSelecao}">
+                                        Seleção B
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <!-- DATA E ESTÁDIO -->
+                            <div class="vc-client-history-match-details">
+
+                                <div>
+
+                                    <small>Data da partida</small>
+
+                                    <p th:text="${#temporals.format(partida.dhPartida, 'dd/MM/yyyy HH:mm')}">
+                                        27/07/2027 16:00
+                                    </p>
+
+                                </div>
+
+                                <div>
+
+                                    <small>Estádio</small>
+
+                                    <p th:text="${partida.estadio.nomeEstadio}">
+                                        Neo Química Arena
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- LISTA DE INGRESSOS -->
+                        <div class="vc-client-history-tickets">
+
+                            <div class="vc-client-history-tickets-heading">
+
+                                <h4>Ingressos da compra</h4>
+
+                                <span th:text="|${#lists.size(ingressos)} ingresso(s)|">
+                                    1 ingresso
+                                </span>
+
+                            </div>
+
+                            <div class="vc-client-history-ticket"
+                                 th:each="ingresso, iterStat : ${ingressos}">
+
+                                <div class="vc-client-history-ticket-number">
+
+                                    <span>INGRESSO</span>
+
+                                    <strong th:text="|#${iterStat.count}|">
+                                        #1
+                                    </strong>
+
+                                </div>
+
+                                <div class="vc-client-history-ticket-data">
+
+                                    <div>
+
+                                        <small>Código</small>
+
+                                        <p th:text="${ingresso.codigoIngresso}">
+                                            codigo-ingresso
+                                        </p>
+
+                                    </div>
+
+                                    <div>
+
+                                        <small>Setor</small>
+
+                                        <p th:text="${ingresso.setorIngresso}">
+                                            Leste
+                                        </p>
+
+                                    </div>
+
+                                    <div>
+
+                                        <small>Assento</small>
+
+                                        <p th:text="${ingresso.assentoIngresso}">
+                                            A-12
+                                        </p>
+
+                                    </div>
+
+                                    <div>
+
+                                        <small>Categoria</small>
+
+                                        <p th:text="${ingresso.categoriaIngresso}">
+                                            VIP
+                                        </p>
+
+                                    </div>
+
+                                    <div>
+
+                                        <small>Status</small>
+
+                                        <p th:text="${ingresso.statusIngresso}">
+                                            EMITIDO
+                                        </p>
+
+                                    </div>
+
+                                    <div>
+
+                                        <small>Valor</small>
+
+                                        <p th:text="|R$ ${#numbers.formatDecimal(ingresso.precoIngresso, 1, 'POINT', 2, 'COMMA')}|">
+                                            R$ 300,00
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- TOTAL DA COMPRA -->
+                        <div class="vc-client-history-card-footer">
+
+                            <div>
+
+                                <small>Método</small>
+
+                                <strong th:text="${compra.metodoCompra}">
+                                    SIMULADO
+                                </strong>
+
+                            </div>
+
+                            <div class="vc-client-history-purchase-total">
+
+                                <small>Valor total da compra</small>
+
+                                <strong th:text="|R$ ${#numbers.formatDecimal(compra.vtCompra, 1, 'POINT', 2, 'COMMA')}|">
+                                    R$ 300,00
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- NENHUMA COMPRA -->
+                    <div class="vc-client-history-empty"
+                         th:if="${#lists.isEmpty(compras)}">
+
+                        <span>▤</span>
+
+                        <h3>Nenhuma compra realizada</h3>
+
+                        <p>
+                            Você ainda não realizou nenhuma compra
+                            simulada na plataforma.
+                        </p>
+
+                        <a th:href="@{/virtualcup/cliente/compras/partidas}"
+                           class="vc-client-history-empty-button">
+
+                            Explorar partidas
+
+                            <span>→</span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- RODAPÉ -->
+            <footer class="vc-client-footer">
+
+                <p>
+                    VirtualCup — Copa do Mundo Feminina de 2027.
+                </p>
+
+                <a th:href="@{/virtualcup/cliente/home}">
+                    Voltar ao painel principal
+                </a>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

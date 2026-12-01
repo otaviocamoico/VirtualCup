@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Partidas | VirtualCup</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- CSS global -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <!-- CSS da área do cliente -->
+    <link rel="stylesheet" th:href="@{/css/cliente.css}">
+    <link rel="stylesheet" th:href="@{/css/clientePartidas.css}">
+</head>
+
+<body class="vc-client-page">
+
+    <!-- CABEÇALHO -->
+    <header class="vc-client-header">
+
+        <div class="vc-client-header-container">
+
+            <!-- Marca -->
+            <a th:href="@{/virtualcup/cliente/home}"
+               class="vc-client-brand">
+
+                <span class="vc-client-symbol">
+                    VC
+                </span>
+
+                <span class="vc-client-brand-name">
+                    VirtualCup
+                    <small>BRASIL 2027</small>
+                </span>
+
+            </a>
+
+            <!-- Navegação -->
+            <nav class="vc-client-nav">
+
+                <a th:href="@{/virtualcup/cliente/home}"
+                   class="vc-client-nav-link">
+                    Painel principal
+                </a>
+
+                <a href="#lista-partidas"
+                   class="vc-client-nav-link">
+                    Partidas
+                </a>
+
+            </nav>
+
+            <!-- Conta -->
+            <div class="vc-client-account">
+
+                <span class="vc-client-account-label">
+                    ÁREA DO USUÁRIO
+                </span>
+
+                <form th:action="@{/logout}" method="post">
+
+                    <button type="submit" class="vc-client-logout">
+                        Sair
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="vc-client-main">
+
+        <div class="container">
+
+            <!-- BOTÃO VOLTAR -->
+            <a th:href="@{/virtualcup/cliente/home}"
+               class="vc-client-match-back">
+                ← Voltar ao painel
+            </a>
+
+
+            <!-- APRESENTAÇÃO -->
+            <section class="vc-client-match-welcome">
+
+                <div class="vc-client-match-welcome-content">
+
+                    <span class="vc-client-match-tag">
+                        COPA DO MUNDO FEMININA DE 2027
+                    </span>
+
+                    <h1>
+                        Acompanhe os confrontos da competição
+                    </h1>
+
+                    <p>
+                        Consulte as partidas cadastradas no VirtualCup,
+                        confira os confrontos entre as seleções e conheça
+                        os estádios que receberão os jogos.
+                    </p>
+
+                </div>
+
+                <div class="vc-client-match-welcome-symbol">
+                    ◷
+                </div>
+
+            </section>
+
+
+            <!-- CABEÇALHO DA LISTAGEM -->
+            <section id="lista-partidas"
+                     class="vc-client-match-section">
+
+                <div class="vc-client-match-section-heading">
+
+                    <div>
+
+                        <span class="vc-client-match-section-tag">
+                            GUIA DA COMPETIÇÃO
+                        </span>
+
+                        <h2>Partidas cadastradas</h2>
+
+                        <p>
+                            Confira as informações dos confrontos disponíveis
+                            na plataforma.
+                        </p>
+
+                    </div>
+
+                    <!-- CONTADOR -->
+                    <div class="vc-client-match-total">
+
+                        <span th:text="${#lists.size(partidas)}">
+                            0
+                        </span>
+
+                        <small>Partidas registradas</small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LISTAGEM -->
+                <div class="vc-client-match-grid">
+
+                    <!-- CARD DE CADA PARTIDA -->
+                    <article class="vc-client-match-card"
+                             th:each="partida : ${partidas}">
+
+                        <!-- CABEÇALHO DO CARD -->
+                        <div class="vc-client-match-card-header">
+
+                            <span class="vc-client-match-phase"
+                                  th:text="${partida.fasePartida}">
+                                Fase de grupos
+                            </span>
+
+                            <div class="vc-client-match-datetime">
+
+                                <span>◷</span>
+
+                                <span th:text="${#temporals.format(partida.dhPartida, 'dd/MM/yyyy')}">
+                                    01/06/2027
+                                </span>
+
+                                <span class="vc-client-match-time-separator">
+                                    |
+                                </span>
+
+                                <span th:text="${#temporals.format(partida.dhPartida, 'HH:mm')}">
+                                    16:00
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CONFRONTO -->
+                        <div class="vc-client-match-confrontation">
+
+                            <!-- SELEÇÃO A -->
+                            <div class="vc-client-match-team">
+
+                                <!-- ESCUDO CADASTRADO -->
+                                <div class="vc-client-match-logo"
+                                     th:if="${partida.selecaoA.logoSelecao != null and !#strings.isEmpty(partida.selecaoA.logoSelecao)}">
+
+                                    <img
+                                        th:src="@{/uploads/selecoes/{nomeArquivo}(nomeArquivo=${partida.selecaoA.logoSelecao})}"
+                                        th:alt="|Escudo de ${partida.selecaoA.nomeSelecao}|"
+                                        loading="lazy">
+
+                                </div>
+
+                                <!-- ESPAÇO RESERVADO SEM ESCUDO -->
+                                <div class="vc-client-match-logo vc-client-match-logo-placeholder"
+                                     th:unless="${partida.selecaoA.logoSelecao != null and !#strings.isEmpty(partida.selecaoA.logoSelecao)}">
+
+                                    <span>⚑</span>
+
+                                </div>
+
+                                <h3 th:text="${partida.selecaoA.nomeSelecao}">
+                                    Seleção A
+                                </h3>
+
+                            </div>
+
+
+                            <!-- PLACAR -->
+                            <div class="vc-client-match-score">
+
+                                <small>PLACAR</small>
+
+                                <div>
+
+                                    <span th:text="${partida.golsaPartida}">
+                                        0
+                                    </span>
+
+                                    <span class="vc-client-match-score-separator">
+                                        :
+                                    </span>
+
+                                    <span th:text="${partida.golsbPartida}">
+                                        0
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- SELEÇÃO B -->
+                            <div class="vc-client-match-team">
+
+                                <!-- ESCUDO CADASTRADO -->
+                                <div class="vc-client-match-logo"
+                                     th:if="${partida.selecaoB.logoSelecao != null and !#strings.isEmpty(partida.selecaoB.logoSelecao)}">
+
+                                    <img
+                                        th:src="@{/uploads/selecoes/{nomeArquivo}(nomeArquivo=${partida.selecaoB.logoSelecao})}"
+                                        th:alt="|Escudo de ${partida.selecaoB.nomeSelecao}|"
+                                        loading="lazy">
+
+                                </div>
+
+                                <!-- ESPAÇO RESERVADO SEM ESCUDO -->
+                                <div class="vc-client-match-logo vc-client-match-logo-placeholder"
+                                     th:unless="${partida.selecaoB.logoSelecao != null and !#strings.isEmpty(partida.selecaoB.logoSelecao)}">
+
+                                    <span>⚑</span>
+
+                                </div>
+
+                                <h3 th:text="${partida.selecaoB.nomeSelecao}">
+                                    Seleção B
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ESTÁDIO -->
+                        <div class="vc-client-match-stadium">
+
+                            <span class="vc-client-match-stadium-icon">
+                                ⌖
+                            </span>
+
+                            <div>
+
+                                <small>Local da partida</small>
+
+                                <p th:text="${partida.estadio.nomeEstadio}">
+                                    Estádio Nacional
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- NENHUMA PARTIDA -->
+                    <div class="vc-client-match-empty"
+                         th:if="${#lists.isEmpty(partidas)}">
+
+                        <span>◷</span>
+
+                        <h3>Nenhuma partida disponível</h3>
+
+                        <p>
+                            Ainda não existem partidas cadastradas
+                            na plataforma.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- INFORMAÇÃO INFERIOR -->
+            <section class="vc-client-match-info-banner">
+
+                <span class="vc-client-match-info-banner-icon">
+                    ★
+                </span>
+
+                <div>
+
+                    <h3>Cada confronto faz história!</h3>
+
+                    <p>
+                        Acompanhe as seleções e os estádios que fazem parte
+                        da Copa do Mundo Feminina de 2027.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- RODAPÉ -->
+            <footer class="vc-client-footer">
+
+                <p>
+                    VirtualCup — Copa do Mundo Feminina de 2027.
+                </p>
+
+                <a th:href="@{/virtualcup/cliente/home}">
+                    Voltar ao painel principal
+                </a>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
