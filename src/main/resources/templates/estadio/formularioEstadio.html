@@ -188,8 +188,9 @@
             </div>
 
             <form th:action="${modoEdicao} ? @{/estadios/{id}/atualizar(id=${estadio.idEstadio})} : @{/estadios/salvar}"
-                  th:object="${estadio}"
-                  method="post">
+      th:object="${estadio}"
+      method="post"
+      enctype="multipart/form-data">
 
                 <!-- Nome do estádio -->
                 <div class="mb-4">
@@ -264,6 +265,36 @@
 
                 </div>
 
+                <!-- Imagem do estádio -->
+<div class="mb-4">
+
+    <label for="imagem" class="form-label">
+        Imagem do estádio
+    </label>
+
+    <input type="file"
+           class="form-control"
+           id="imagem"
+           name="imagem"
+           accept="image/png, image/jpeg, image/webp">
+
+    <div class="form-text">
+        Selecione uma imagem do estádio (JPG, PNG ou WEBP).
+        Tamanho máximo: 5 MB.
+    </div>
+
+    <!-- Pré-visualização -->
+    <div class="mt-3">
+
+        <img id="previewImagem"
+             th:src="${estadio.imagemEstadio}"
+             th:style="${estadio.imagemEstadio != null} ? 'display:block; width:100%; max-width:300px; height:180px; object-fit:cover; border-radius:10px;' : 'display:none;'"
+             alt="Prévia do estádio">
+
+    </div>
+
+</div>
+
                 <!-- Botões -->
                 <div class="vc-estadio-form-actions">
 
@@ -302,6 +333,33 @@
     </main>
 
 </div>
+
+    <script>
+
+    document.getElementById("imagem").addEventListener("change", function(event) {
+
+        const arquivo = event.target.files[0];
+
+        const preview = document.getElementById("previewImagem");
+
+        if (arquivo) {
+
+            if (!arquivo.type.startsWith("image/")) {
+                alert("Selecione um arquivo de imagem válido.");
+                event.target.value = "";
+                return;
+            }
+
+            preview.src = URL.createObjectURL(arquivo);
+
+            preview.style.display = "block";
+
+        }
+
+    });
+
+</script>
+
 
 </body>
 </html>

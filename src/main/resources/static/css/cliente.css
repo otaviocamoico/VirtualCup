@@ -547,3 +547,26 @@
     }
 
 }
+
+.vc-client-card {
+    display: block;
+    color: inherit;
+    cursor: pointer;
+
+    a.vc-client-card-link {
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+a.vc-client-card-link * {
+    text-decoration: none !important;
+    border-bottom: none !important;
+}
+
+a.vc-client-card-link:hover,
+a.vc-client-card-link:focus,
+a.vc-client-card-link:visited {
+    text-decoration: none !important;
+    color: inherit !important;
+}
+}

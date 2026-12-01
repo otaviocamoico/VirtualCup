@@ -1,5 +1,5 @@
 package interdisciplinar.com.interdisciplinar.entity;
- 
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -16,13 +16,14 @@ import lombok.Setter;
 @AllArgsConstructor
 @Entity
 public class Estadio {
+
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Integer idEstadio;
 
     @Column(nullable = false, length = 40)
     private String nomeEstadio;
-    
+
     @Column(nullable = false, length = 100)
     private String paisEstadio;
 
@@ -32,7 +33,7 @@ public class Estadio {
     @Column(nullable = false)
     private Integer capacidadeEstadio;
 
-    
+    @Column(length = 255)
+    private String imagemEstadio;
 
 }
-

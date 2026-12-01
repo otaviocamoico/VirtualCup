@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Seleções | VirtualCup</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/cliente.css}">
+
+    <style>
+        .vc-selecoes-container {
+            padding: 35px 0;
+        }
+
+        .vc-selecoes-heading {
+            margin-bottom: 30px;
+        }
+
+        .vc-selecoes-heading h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .vc-selecoes-heading p {
+            color: #777;
+        }
+
+        .vc-selecoes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .vc-selecao-card {
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 14px;
+            padding: 22px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .vc-selecao-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .vc-selecao-bandeira {
+            width: 130px;
+            height: 85px;
+            object-fit: contain;
+            margin-bottom: 18px;
+        }
+
+        .vc-selecao-sem-bandeira {
+            width: 130px;
+            height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            background: #f1f1f1;
+            color: #888;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .vc-selecao-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .vc-selecao-card p {
+            color: #777;
+            margin: 0;
+        }
+
+        .vc-selecoes-vazio {
+            text-align: center;
+            padding: 50px 20px;
+            color: #777;
+            background: #fff;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 576px) {
+            .vc-selecoes-heading h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CONTEÚDO -->
+    <main class="container vc-selecoes-container">
+
+        <!-- Cabeçalho -->
+        <section class="vc-selecoes-heading">
+
+            <a th:href="@{/virtualcup/cliente/home}"
+               class="btn btn-outline-secondary btn-sm mb-4">
+                ← Voltar ao início
+            </a>
+
+            <h1>Seleções participantes</h1>
+
+            <p>
+                Conheça as seleções que fazem parte da Copa do Mundo
+                Feminina de 2027.
+            </p>
+
+            <span class="text-secondary">
+                <strong th:text="${#lists.size(selecoes)}">0</strong>
+                seleções cadastradas
+            </span>
+
+        </section>
+
+        <!-- Lista de seleções -->
+        <section>
+
+            <div class="vc-selecoes-grid"
+                 th:if="${not #lists.isEmpty(selecoes)}">
+
+                <article class="vc-selecao-card"
+                         th:each="selecao : ${selecoes}">
+
+                    <!-- Bandeira -->
+                    <img
+                        th:if="${selecao.bandeiraSelecao != null and !selecao.bandeiraSelecao.isEmpty()}"
+                        th:src="@{${selecao.bandeiraSelecao}}"
+                        th:alt="|Bandeira de ${selecao.paisSelecao}|"
+                        class="vc-selecao-bandeira">
+
+                    <!-- Sem bandeira -->
+                    <div
+                        th:if="${selecao.bandeiraSelecao == null or selecao.bandeiraSelecao.isEmpty()}"
+                        class="vc-selecao-sem-bandeira">
+                        Sem bandeira
+                    </div>
+
+                    <!-- Informações -->
+                    <h3 th:text="${selecao.nomeSelecao}">
+                        Seleção Brasileira
+                    </h3>
+
+                    <p th:text="${selecao.paisSelecao}">
+                        Brasil
+                    </p>
+
+                </article>
+
+            </div>
+
+            <!-- Nenhuma seleção cadastrada -->
+            <div class="vc-selecoes-vazio"
+                 th:if="${#lists.isEmpty(selecoes)}">
+
+                <h4>Nenhuma seleção disponível</h4>
+
+                <p>
+                    As seleções cadastradas aparecerão aqui.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Rodapé -->
+        <footer class="text-center mt-5 pt-4 border-top">
+
+            <p class="text-secondary">
+                VirtualCup — Copa do Mundo Feminina de 2027.
+            </p>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>

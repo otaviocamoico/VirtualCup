@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Estádios | VirtualCup</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        body {
+            background-color: #f4f7f5;
+        }
+
+        .pagina-estadios {
+            padding: 50px 0;
+        }
+
+        .estadio-card {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.2s;
+            height: 100%;
+        }
+
+        .estadio-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .estadio-imagem {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .estadio-sem-imagem {
+            height: 220px;
+            background-color: #e5eee9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #587568;
+        }
+
+        .estadio-nome {
+            color: #124332;
+            font-weight: bold;
+        }
+
+        .estadio-info {
+            color: #6c757d;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <main class="container pagina-estadios">
+
+        <!-- Cabeçalho -->
+        <div class="text-center mb-5">
+
+            <span class="text-success fw-bold">
+                VIRTUALCUP / BRASIL 2027
+            </span>
+
+            <h1 class="mt-2 fw-bold">
+                Estádios da Copa do Mundo Feminina
+            </h1>
+
+            <p class="text-secondary">
+                Conheça os estádios que receberão as partidas da competição.
+            </p>
+
+        </div>
+
+        <!-- Estádios cadastrados -->
+        <div class="row g-4">
+
+            <div class="col-12 col-md-6 col-lg-4"
+                 th:each="estadio : ${estadios}">
+
+                <div class="card estadio-card shadow-sm">
+
+                    <!-- Imagem do estádio -->
+                    <img th:if="${estadio.imagemEstadio != null}"
+                         th:src="${estadio.imagemEstadio}"
+                         th:alt="${estadio.nomeEstadio}"
+                         class="estadio-imagem">
+
+                    <!-- Caso não tenha imagem -->
+                    <div th:if="${estadio.imagemEstadio == null}"
+                         class="estadio-sem-imagem">
+
+                        <span>Imagem não disponível</span>
+
+                    </div>
+
+                    <!-- Informações -->
+                    <div class="card-body p-4">
+
+                        <h5 class="estadio-nome"
+                            th:text="${estadio.nomeEstadio}">
+                            Nome do estádio
+                        </h5>
+
+                        <p class="estadio-info mb-2">
+
+                            <strong>País:</strong>
+                            <span th:text="${estadio.paisEstadio}"></span>
+
+                        </p>
+
+                        <p class="estadio-info mb-2">
+
+                            <strong>Cidade:</strong>
+                            <span th:text="${estadio.cidadeEstadio}"></span>
+
+                        </p>
+
+                        <p class="estadio-info mb-0">
+
+                            <strong>Capacidade:</strong>
+
+                            <span th:text="${#numbers.formatInteger(estadio.capacidadeEstadio, 1, 'POINT')}"></span>
+                            pessoas
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Caso não existam estádios -->
+        <div th:if="${#lists.isEmpty(estadios)}"
+             class="text-center py-5">
+
+            <h4>Nenhum estádio cadastrado.</h4>
+
+            <p class="text-secondary">
+                Os estádios aparecerão aqui quando forem cadastrados.
+            </p>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

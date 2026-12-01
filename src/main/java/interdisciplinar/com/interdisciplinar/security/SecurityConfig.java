@@ -43,20 +43,33 @@ public class SecurityConfig {
                 "/usuarios/*/rebaixar"
             ).hasRole("ADMIN")
 
+            // Listagem de estádios para usuários
+.requestMatchers(
+    HttpMethod.GET,
+    "/estadios/cliente"
+).hasRole("USER")
+
             // Gerenciamento de estádios: somente ADMIN
             .requestMatchers(
                 "/estadios/**"
             ).hasRole("ADMIN")
 
             // Gerenciamento de seleções: somente ADMIN
+
+            .requestMatchers(
+    HttpMethod.GET,
+    "/selecoes/cliente"
+).hasAnyRole("USER", "ADMIN")
+
             .requestMatchers(
                 "/selecoes/**"
             ).hasRole("ADMIN")
 
             // Gerenciamento de partidas: somente ADMIN
-            .requestMatchers(
-                "/partidas/**"
-            ).hasRole("ADMIN")
+            .requestMatchers(HttpMethod.GET, "/partidas/cliente")
+.hasAnyRole("USER", "ADMIN")
+
+.requestMatchers("/partidas/**").hasRole("ADMIN")
 
             // Demais áreas administrativas
             .requestMatchers(
